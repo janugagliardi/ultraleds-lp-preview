@@ -269,8 +269,8 @@
     }
     .legal { margin-top: 10px; font-size: 10px; color: var(--muted); text-align: center; line-height: 1.5; }
     .hidden { display: none !important; }
-    #cap5 .content { padding-top: 80px; overflow: auto; }
-    #cap5 h2 { font-size: 24px; }
+    #cap4 .content { padding-top: 80px; overflow: auto; }
+    #cap4 h2 { font-size: 24px; }
     .btn-primary:disabled { opacity: 0.7; cursor: wait; }
     .btn-wa.is-highlight {
       box-shadow: 0 0 0 2px #062013, 0 0 0 5px var(--ok);
@@ -317,7 +317,7 @@
       color: var(--slate); font-size: 13px; line-height: 1.55; margin-bottom: 8px;
     }
 
-    /* ---- Contador de LEDs (capítulo 3) ---- */
+    /* ---- Configurador: cor + contador de LEDs (capítulo 2) ---- */
     .bg-agua { background: radial-gradient(110% 60% at 50% 40%, rgba(16,70,120,0.35) 0%, rgba(4,19,42,0) 70%), url("assets/barcos/agua-noite.webp") center / cover no-repeat, #04132a; }
     .bg-agua::before {
       content: ""; position: absolute; inset: -20% -10%; z-index: 0; pointer-events: none; opacity: 0.35;
@@ -331,11 +331,40 @@
     .bg.bg-agua::after {
       background: linear-gradient(180deg, rgba(4,19,42,0.55) 0%, rgba(4,19,42,0) 24%, rgba(4,19,42,0) 52%, rgba(6,19,38,0.9) 82%, #061326 100%);
     }
-    #cap3 .copy .sub { font-size: 13px; }
+    #cap2 .copy { margin-top: 0; }
+    #cap2 .copy .eyebrow { margin-bottom: 4px; }
+    #cap2 .copy h2 { font-size: 20px; margin-bottom: 4px; }
+    #cap2 .copy .sub { font-size: 12px; margin-bottom: 2px; }
+    #cap2 .content { padding-bottom: 10px; }
+    #ask-cor { margin: 6px 0 2px; }
+    #ask-cor > p { font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+    #ask-cor .opts {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    }
+    #ask-cor .opt {
+      padding: 8px 8px; font-size: 12px; gap: 8px;
+      justify-content: flex-start; text-align: left;
+      white-space: nowrap; border-radius: 12px;
+    }
+    @media (max-width: 374px) {
+      #ask-cor .opt { font-size: 11px; padding: 7px 6px; gap: 6px; }
+    }
+    .led-ref {
+      text-align: center; font-size: 12px; font-weight: 500;
+      color: var(--slate); margin: 2px 0 8px; line-height: 1.45;
+      transition: color 0.2s ease;
+    }
+    .led-ref.is-in-range { color: #9be7c2; }
+    .led-ref .ref-check {
+      display: none; margin-right: 4px; font-weight: 700; color: #25D366;
+    }
+    .led-ref.is-in-range .ref-check { display: inline; }
+    .price-estimate { display: none !important; }
+
     .boat-slot {
-      position: relative; flex: 1 1 auto; min-height: 150px;
+      position: relative; flex: 1 1 auto; min-height: 110px;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      margin: 0;
+      margin: 0; overflow: hidden;
     }
     .boat-svg { width: 100%; max-height: 100%; height: auto; overflow: visible; display: block; }
     .boat-svg .led-glow, .boat-svg .led-core {
@@ -347,7 +376,7 @@
     .boat-svg .led-core { mix-blend-mode: screen; }
     .boat-svg .led-core.is-on { opacity: 1; }
     .boat-aura { transition: opacity 0.4s ease; mix-blend-mode: screen; }
-    .boat-caption { margin-top: 4px; text-align: center; font-size: 11px; color: var(--muted); line-height: 1.4; padding: 0 12px; }
+    .boat-caption { flex: 0 0 auto; margin: 2px 0 8px; text-align: center; font-size: 11px; color: var(--muted); line-height: 1.4; padding: 0 12px; }
     .boat-caption strong { color: var(--slate); font-weight: 600; }
     .led-counter { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 2px 0 8px; }
     .led-step {
@@ -394,7 +423,7 @@
     @media (max-height: 780px) {
       .led-step { width: 48px; height: 48px; }
       .led-value input { height: 48px; font-size: 30px; }
-      .boat-slot { min-height: 130px; }
+      .boat-slot { min-height: 120px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .bg-agua::before { animation: none; }
@@ -408,7 +437,7 @@
   <div class="stage">
     <div class="device" id="device">
       <div class="bars" aria-hidden="true">
-        <i data-bar="1"><b></b></i><i data-bar="2"><b></b></i><i data-bar="3"><b></b></i><i data-bar="4"><b></b></i><i data-bar="5"><b></b></i>
+        <i data-bar="1"><b></b></i><i data-bar="2"><b></b></i><i data-bar="3"><b></b></i><i data-bar="4"><b></b></i>
       </div>
       <div class="topbar">
         <button class="back" id="btn-back" type="button" hidden aria-label="Voltar">
@@ -440,7 +469,7 @@
           <div class="copy">
             <p class="eyebrow">Iluminação subaquática</p>
             <h1>Mude a dinâmica da sua embarcação ao anoitecer. Transforme seu barco em um aquário natural.</h1>
-            <p class="sub">Luz subaquática forte, em bronze naval. Monte a configuração do seu&nbsp;barco em 5 toques.</p>
+            <p class="sub">Luz subaquática forte, em bronze naval. Monte a configuração do seu&nbsp;barco em poucos toques.</p>
           </div>
           <div class="ask" id="ask-perfil">
             <p>Qual é o seu perfil?</p>
@@ -463,36 +492,12 @@
       </section>
 
       <section class="chapter" id="cap2" data-chapter="2">
-        <div class="bg">
-          <video class="story-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/cap2-poster.jpg" aria-hidden="true">
-            <source src="assets/cap2.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="content">
-          <div class="copy">
-            <p class="eyebrow">A cor do seu mar</p>
-            <h2>Você escolhe a cor do seu mar.</h2>
-            <p class="sub">Cor fixa ou duas cores na mesma peça. Qual combina mais com suas noites a bordo?</p>
-          </div>
-          <div class="ask">
-            <p>Qual efeito você quer ver na água?</p>
-            <div class="opts">
-              <button class="opt" type="button" data-field="cor" data-value="Azul Royal"><span class="color-dot color-dot-royal" aria-hidden="true"></span><span class="opt-label">Azul&nbsp;Royal (clássico&nbsp;marcante)</span></button>
-              <button class="opt" type="button" data-field="cor" data-value="Branco Frio"><span class="color-dot color-dot-branco" aria-hidden="true"></span><span class="opt-label">Branco&nbsp;Frio (clareza e&nbsp;destaque)</span></button>
-              <button class="opt" type="button" data-field="cor" data-value="Ocean Blue"><span class="color-dot color-dot-ocean" aria-hidden="true"></span><span class="opt-label">Ocean&nbsp;Blue (tom de mar&nbsp;aberto)</span></button>
-              <button class="opt" type="button" data-field="cor" data-value="Dual Color"><svg class="color-dot color-dot-dual" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="9" fill="#FFFFFF"/><path d="M9 0A9 9 0 0 0 9 18Z" fill="#1652F0"/></svg><span class="opt-label">Dual&nbsp;Color (azul e branco na mesma&nbsp;peça)</span></button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="chapter" id="cap3" data-chapter="3">
         <div class="bg bg-agua" aria-hidden="true"></div>
         <div class="content">
           <div class="copy">
-            <p class="eyebrow">Quantidade de LEDs</p>
+            <p class="eyebrow">Cor e quantidade</p>
             <h2>Monte a iluminação do seu&nbsp;barco.</h2>
-            <p class="sub">Escolha os LEDs da popa e das laterais e veja a luz acender na água, na cor que você escolheu.</p>
+            <p class="sub">Escolha a cor e os LEDs da popa e das laterais e veja a luz acender na água.</p>
           </div>
           <div class="boat-slot">
             <svg class="boat-svg" id="boat-svg" viewBox="0 0 400 200" role="img" aria-label="Barco visto de cima com os LEDs acesos nas laterais" preserveAspectRatio="xMidYMid meet">
@@ -510,9 +515,18 @@
               <image id="boat-img" x="0" y="0" width="400" height="200" href="assets/barcos/barco-50.webp"/>
               <g id="led-cores"></g>
             </svg>
-            <p class="boat-caption" id="boat-caption" aria-live="polite"></p>
           </div>
-          <div class="ask">
+          <p class="boat-caption" id="boat-caption" aria-live="polite"></p>
+          <div class="ask" id="ask-config">
+            <div class="ask-cor" id="ask-cor">
+              <p>Qual é a cor da luz?</p>
+              <div class="opts color-picks">
+                <button class="opt" type="button" data-field="cor" data-value="Azul Royal" title="Azul Royal (clássico marcante)"><span class="color-dot color-dot-royal" aria-hidden="true"></span><span class="opt-label">Azul&nbsp;Royal</span></button>
+                <button class="opt" type="button" data-field="cor" data-value="Branco Frio" title="Branco Frio (clareza e destaque)"><span class="color-dot color-dot-branco" aria-hidden="true"></span><span class="opt-label">Branco&nbsp;Frio</span></button>
+                <button class="opt" type="button" data-field="cor" data-value="Ocean Blue" title="Ocean Blue (tom de mar aberto)"><span class="color-dot color-dot-ocean" aria-hidden="true"></span><span class="opt-label">Ocean&nbsp;Blue</span></button>
+                <button class="opt" type="button" data-field="cor" data-value="Dual Color" title="Dual Color (azul e branco na mesma peça)"><svg class="color-dot color-dot-dual" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="9" fill="#FFFFFF"/><path d="M9 0A9 9 0 0 0 9 18Z" fill="#1652F0"/></svg><span class="opt-label">Dual&nbsp;Color</span></button>
+              </div>
+            </div>
             <p>Quantos LEDs você quer?</p>
             <div class="led-counters">
               <div class="led-group" role="group" aria-labelledby="lbl-popa">
@@ -535,13 +549,17 @@
               </div>
             </div>
             <p class="led-total" id="led-total" aria-live="polite"></p>
+            <p class="led-ref" id="led-ref" aria-live="polite"></p>
             <p class="led-hint" id="led-hint"></p>
+            <p class="price-estimate" id="price-estimate" hidden>
+              <!-- Slot futuro para estimativa "a partir de R$". Não exibir preço até o Januario definir. -->
+            </p>
             <button class="btn btn-primary" type="button" id="led-next">Continuar</button>
           </div>
         </div>
       </section>
 
-      <section class="chapter" id="cap4" data-chapter="4">
+      <section class="chapter" id="cap3" data-chapter="3">
         <div class="bg">
           <video class="story-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/cap4-poster.jpg" aria-hidden="true">
             <source src="assets/cap4.mp4" type="video/mp4">
@@ -565,7 +583,7 @@
         </div>
       </section>
 
-      <section class="chapter" id="cap5" data-chapter="5">
+      <section class="chapter" id="cap4" data-chapter="4">
         <div class="bg">
           <video class="story-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/cap5-poster.jpg" aria-hidden="true">
             <source src="assets/cap5.mp4" type="video/mp4">
@@ -657,10 +675,9 @@
     const UTM_KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
     const CHAPTERS = [
       { index: 1, name: "perfil" },
-      { index: 2, name: "cor" },
-      { index: 3, name: "quantidade" },
-      { index: 4, name: "docagem" },
-      { index: 5, name: "recomendacao" }
+      { index: 2, name: "configuracao" },
+      { index: 3, name: "docagem" },
+      { index: 4, name: "recomendacao" }
     ];
 
     window.dataLayer = window.dataLayer || [];
@@ -670,7 +687,7 @@
       porte: "",
       cor: "",
       voltagem: "",          // opcional: preenchida só no passo final (12 V, 24 V) ou vazia
-      quantidade_leds: null, // total = leds_popa + leds_laterais (capítulo 3)
+      quantidade_leds: null, // total = leds_popa + leds_laterais (capítulo 2, com a cor)
       leds_popa: null,
       leds_laterais: null,
       janela: "",
@@ -917,6 +934,17 @@
       "50": { popa: { min: 0, max: 4, def: 4 }, lat: { min: 2, max: 16, def: 6 } },
       "70": { popa: { min: 0, max: 6, def: 5 }, lat: { min: 2, max: 20, def: 8 } },
       "xl": { popa: { min: 0, max: 8, def: 6 }, lat: { min: 2, max: 24, def: 10 } } // Acima de 75 pés: faixas da popa ESTIMATIVA (Januario, 29/11)
+    };
+    // Referência "Barcos como o seu", pelo TOTAL de LEDs (não usar percentual).
+    // Sugestões atuais caem dentro da faixa: 30 pés 2+4=6 (4–7); 50 pés 4+6=10 (8–12);
+    // 50 a 75 5+8=13 (12–16, estimativa); acima de 75 6+10=16 (16 ou mais, estimativa).
+    var LED_REFERENCIA = {
+      "30": { min: 4, max: 7, texto: "Barcos até 30 pés costumam usar de 4 a 7 LEDs" }, // números do Januario, 29/11
+      "50": { min: 8, max: 12, texto: "Barcos de 30 a 50 pés costumam usar de 8 a 12 LEDs" }, // números do Januario, 29/11
+      // TODO: faixa 12 a 16 é ESTIMATIVA, pendente de confirmação do Januario
+      "70": { min: 12, max: 16, texto: "Barcos de 50 a 75 pés costumam usar de 12 a 16 LEDs" },
+      // TODO: faixa 16 ou mais é ESTIMATIVA, pendente de confirmação do Januario
+      "xl": { min: 16, max: Infinity, texto: "Barcos acima de 75 pés costumam usar 16 LEDs ou mais" }
     };
     var MAX_POPA = 8, MAX_LAT = 24;
     var touched = { popa: false, lat: false };
@@ -1169,6 +1197,35 @@
         b.addEventListener("click", function () { setLeds(lim.popa.def, lim.lat.def); });
         hint.appendChild(b);
       }
+      updateLedRef();
+    }
+
+    function nbspPhrase(s) {
+      return String(s).replace(/ /g, "&nbsp;");
+    }
+
+    function updateLedRef() {
+      var el = document.getElementById("led-ref");
+      if (!el) return;
+      var ref = LED_REFERENCIA[boatKey()];
+      var total = totalLeds();
+      var inRange = !!(ref && total >= ref.min && total <= ref.max);
+      el.classList.toggle("is-in-range", inRange);
+      var html = "<span class=\"ref-check\" aria-hidden=\"true\">✓</span>";
+      if (ref && ref.texto.indexOf("costumam usar") !== -1) {
+        var parts = ref.texto.split(" costumam usar ");
+        html += "<span class=\"phrase\">" + nbspPhrase(parts[0]) + "</span> costumam usar <span class=\"phrase\">" + nbspPhrase(parts[1]) + "</span>";
+      } else {
+        html += "<span class=\"phrase\">" + nbspPhrase(ref ? ref.texto : "") + "</span>";
+      }
+      el.innerHTML = html;
+    }
+
+    function syncColorUi() {
+      if (!answers.cor) answers.cor = "Azul Royal";
+      document.querySelectorAll('#ask-cor .opt[data-field="cor"]').forEach(function (el) {
+        el.classList.toggle("is-on", el.getAttribute("data-value") === answers.cor);
+      });
     }
 
     function setLeds(popa, lat) {
@@ -1212,21 +1269,21 @@
         if (!musicStarted && !userMuted) startMusic();
         var lim = ledLimits();
         pushEvent("stories_qual_answer", {
-          chapter_index: 3,
-          chapter_name: "quantidade",
+          chapter_index: 2,
+          chapter_name: "configuracao",
           question: "quantidade_leds",
           answer: answers.quantidade_leds,
           leds_popa: answers.leds_popa,
           leds_laterais: answers.leds_laterais,
           sugestao_inicial: lim.popa.def + lim.lat.def
         });
-        showChapter(4, "option");
+        showChapter(3, "option");
       });
       document.querySelectorAll(".volt-pill").forEach(function (pill) {
         pill.addEventListener("click", function () {
           answers.voltagem = pill.getAttribute("data-volt");
           pushEvent("stories_qual_answer", {
-            chapter_index: 5, chapter_name: "recomendacao", question: "voltagem",
+            chapter_index: 4, chapter_name: "recomendacao", question: "voltagem",
             answer: answers.voltagem || "nao_sei"
           });
           renderReco();
@@ -1262,8 +1319,11 @@
             ? "Qual é o porte da embarcação?"
             : "Qual é o porte mais comum que você atende?";
       }
-      if (chapter === 3) setupCounter();
-      if (chapter === 5) renderReco();
+      if (chapter === 2) {
+        syncColorUi();
+        setupCounter();
+      }
+      if (chapter === 4) renderReco();
       syncChapterVideos();
       pushEvent("stories_chapter_view", {
         chapter_index: chapter,
@@ -1317,8 +1377,11 @@
         return;
       }
       if (field === "porte") showChapter(2, "option");
-      if (field === "cor") showChapter(3, "option");
-      if (field === "janela") showChapter(5, "option");
+      if (field === "cor") {
+        renderBoat();
+        return;
+      }
+      if (field === "janela") showChapter(4, "option");
     }
 
     document.getElementById("btn-back").addEventListener("click", function () {
@@ -1341,7 +1404,7 @@
       var includeContact = ev.currentTarget.id === "btn-wa-ok" || ev.currentTarget.id === "btn-wa-fallback";
       ev.currentTarget.setAttribute("href", waHref(includeContact));
       pushEvent("stories_whatsapp_click", {
-        chapter_index: 5,
+        chapter_index: 4,
         chapter_name: "recomendacao",
         modelo_recomendado: recommend().modelo,
         perfil: answers.perfil,
