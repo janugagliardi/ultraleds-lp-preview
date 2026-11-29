@@ -272,6 +272,8 @@
       font-size: 16px;
       font-weight: 600;
       letter-spacing: -0.02em;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
     .quote-row .phrase { white-space: nowrap; }
     .quote-note {
@@ -1488,7 +1490,8 @@
 
     function renderReco() {
       var reco = recommend();
-      document.getElementById("quote-modelo").innerHTML = quotePhrase(reco.modelo || "-");
+      // Modelo pode ser a lista da linha; deixa quebrar, sem nowrap, para não cortar no mobile.
+      document.getElementById("quote-modelo").textContent = reco.modelo || "-";
       if (answers.quantidade_leds) {
         document.getElementById("quote-quantidade").innerHTML =
           quotePhrase((answers.leds_popa || 0) + " na popa") + " + " +
