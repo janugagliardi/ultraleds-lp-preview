@@ -293,6 +293,81 @@
     .privacy-dialog p {
       color: var(--slate); font-size: 13px; line-height: 1.55; margin-bottom: 8px;
     }
+
+    /* ---- Contador de LEDs (capítulo 3) ---- */
+    .bg-agua { background: radial-gradient(110% 60% at 50% 40%, rgba(16,70,120,0.35) 0%, rgba(4,19,42,0) 70%), url("assets/barcos/agua-noite.webp") center / cover no-repeat, #04132a; }
+    .bg-agua::before {
+      content: ""; position: absolute; inset: -20% -10%; z-index: 0; pointer-events: none; opacity: 0.35;
+      background:
+        radial-gradient(40% 14% at 20% 30%, rgba(0,212,255,0.14), transparent 70%),
+        radial-gradient(35% 12% at 78% 55%, rgba(0,119,255,0.16), transparent 70%),
+        radial-gradient(30% 10% at 40% 75%, rgba(0,212,255,0.10), transparent 70%);
+      animation: agua-desliza 14s ease-in-out infinite alternate;
+    }
+    @keyframes agua-desliza { from { transform: translate3d(-2%, 0, 0); } to { transform: translate3d(2%, 1.5%, 0); } }
+    .bg.bg-agua::after {
+      background: linear-gradient(180deg, rgba(4,19,42,0.55) 0%, rgba(4,19,42,0) 24%, rgba(4,19,42,0) 52%, rgba(6,19,38,0.9) 82%, #061326 100%);
+    }
+    #cap3 .copy .sub { font-size: 13px; }
+    .boat-slot {
+      position: relative; flex: 1 1 auto; min-height: 150px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 0;
+    }
+    .boat-svg { width: 100%; max-height: 100%; height: auto; overflow: visible; display: block; }
+    .boat-svg .led-glow, .boat-svg .led-core {
+      opacity: 0; transition: opacity 0.3s ease, transform 0.45s cubic-bezier(.2,.8,.2,1);
+      will-change: transform, opacity;
+    }
+    .boat-svg .led-glow { mix-blend-mode: screen; }
+    .boat-svg .led-glow.is-on { opacity: 1; }
+    .boat-svg .led-core { mix-blend-mode: screen; }
+    .boat-svg .led-core.is-on { opacity: 1; }
+    .boat-aura { transition: opacity 0.4s ease; mix-blend-mode: screen; }
+    .boat-caption { margin-top: 4px; text-align: center; font-size: 11px; color: var(--muted); line-height: 1.4; padding: 0 18px; }
+    .boat-caption strong { color: var(--slate); font-weight: 600; }
+    .led-counter { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 2px 0 8px; }
+    .led-step {
+      appearance: none; width: 56px; height: 56px; border-radius: 50%;
+      border: 1px solid rgba(0,212,255,0.45); background: rgba(10,29,55,0.78); color: var(--white);
+      font-size: 28px; line-height: 1; font-weight: 500; cursor: pointer; display: grid; place-items: center;
+      touch-action: manipulation; user-select: none; -webkit-user-select: none; backdrop-filter: blur(10px);
+    }
+    .led-step:hover:not(:disabled), .led-step:active:not(:disabled) { border-color: var(--cyan); background: rgba(0,212,255,0.16); }
+    .led-step:disabled { opacity: 0.35; cursor: not-allowed; }
+    .led-value { display: flex; flex-direction: column; align-items: center; min-width: 96px; }
+    .led-value input {
+      width: 96px; height: 56px; text-align: center; font-size: 34px; font-weight: 600; color: #fff;
+      background: rgba(14,39,73,0.85); border: 1px solid rgba(0,212,255,0.3); border-radius: 14px; padding: 0;
+      -moz-appearance: textfield; appearance: textfield;
+    }
+    .led-value input::-webkit-outer-spin-button, .led-value input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .led-value input:focus { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .led-value span { font-size: 11px; color: var(--muted); margin-top: 4px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .ask .led-hint { text-align: center; font-size: 12px; font-weight: 400; color: var(--slate); margin-bottom: 10px; line-height: 1.45; }
+    .ask .led-hint button { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: var(--cyan); text-decoration: underline; cursor: pointer; }
+    .volt-opt { margin: 4px 0 12px; }
+    .volt-opt .mini { margin: 0 0 4px; }
+    .volt-opt .sub2 { font-size: 11px; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
+    .volt-pills { display: flex; gap: 8px; }
+    .volt-pill {
+      appearance: none; flex: 1; min-height: 40px; border-radius: 999px; font-size: 13px; font-weight: 500; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.18); background: rgba(10,29,55,0.72); color: var(--white);
+    }
+    .volt-pill.is-on, .volt-pill:hover { border-color: var(--cyan); background: rgba(0,212,255,0.14); }
+    details.opt-extra { margin: 4px 0 6px; border: 1px dashed var(--line); border-radius: 12px; padding: 8px 12px; }
+    details.opt-extra summary { cursor: pointer; font-size: 13px; color: var(--cyan); font-weight: 500; min-height: 28px; display: flex; align-items: center; }
+    details.opt-extra[open] summary { margin-bottom: 6px; }
+    details.opt-extra .sub2 { font-size: 11px; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
+    @media (max-height: 780px) {
+      .led-step { width: 48px; height: 48px; }
+      .led-value input { height: 48px; font-size: 30px; }
+      .boat-slot { min-height: 130px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-agua::before { animation: none; }
+      .boat-svg .led-glow, .boat-svg .led-core, .boat-aura { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -380,24 +455,41 @@
       </section>
 
       <section class="chapter" id="cap3" data-chapter="3">
-        <div class="bg">
-          <video class="story-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/cap3-poster.jpg" aria-hidden="true">
-            <source src="assets/cap3.mp4" type="video/mp4">
-          </video>
-        </div>
+        <div class="bg bg-agua" aria-hidden="true"></div>
         <div class="content">
           <div class="copy">
-            <p class="eyebrow">Voltagem</p>
-            <h2>Escolha certa pela voltagem do seu barco.</h2>
-            <p class="sub">A linha Ultraleds atende sistemas 12 V e 24 V sem improviso.</p>
+            <p class="eyebrow">Quantidade de LEDs</p>
+            <h2>Monte a iluminação do seu barco.</h2>
+            <p class="sub">Use o - e o + e veja os LEDs acenderem no casco, na cor que você escolheu.</p>
+          </div>
+          <div class="boat-slot">
+            <svg class="boat-svg" id="boat-svg" viewBox="0 0 400 200" role="img" aria-label="Barco visto de cima com os LEDs acesos nas laterais" preserveAspectRatio="xMidYMid meet">
+              <defs>
+                <radialGradient id="led-grad-a"><stop offset="0" style="stop-color:var(--led-a);stop-opacity:1"/><stop offset="0.3" style="stop-color:var(--led-a);stop-opacity:0.7"/><stop offset="0.65" style="stop-color:var(--led-a);stop-opacity:0.22"/><stop offset="1" style="stop-color:var(--led-a);stop-opacity:0"/></radialGradient>
+                <radialGradient id="led-grad-b"><stop offset="0" style="stop-color:var(--led-b);stop-opacity:1"/><stop offset="0.3" style="stop-color:var(--led-b);stop-opacity:0.7"/><stop offset="0.65" style="stop-color:var(--led-b);stop-opacity:0.22"/><stop offset="1" style="stop-color:var(--led-b);stop-opacity:0"/></radialGradient>
+                <radialGradient id="led-core-grad"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.3" style="stop-color:var(--led-a);stop-opacity:0.95"/><stop offset="1" style="stop-color:var(--led-a);stop-opacity:0"/></radialGradient>
+                <radialGradient id="boat-aura-grad" cx="0.5" cy="0.5" r="0.5"><stop offset="0" style="stop-color:var(--led-a);stop-opacity:0.55"/><stop offset="1" style="stop-color:var(--led-a);stop-opacity:0"/></radialGradient>
+              </defs>
+              <ellipse class="boat-aura" id="boat-aura" cx="200" cy="100" rx="210" ry="110" fill="url(#boat-aura-grad)" opacity="0"/>
+              <ellipse id="wash-top" fill="url(#led-grad-a)" opacity="0"/><ellipse id="wash-bot" fill="url(#led-grad-a)" opacity="0"/>
+              <g id="led-glows"></g>
+              <image id="boat-img" x="0" y="0" width="400" height="200" href="assets/barcos/barco-50.webp"/>
+              <g id="led-cores"></g>
+            </svg>
+            <p class="boat-caption" id="boat-caption" aria-live="polite"></p>
           </div>
           <div class="ask">
-            <p>Qual é a voltagem do seu barco?</p>
-            <div class="opts">
-              <button class="opt" type="button" data-field="voltagem" data-value="12 V">12 V</button>
-              <button class="opt" type="button" data-field="voltagem" data-value="24 V">24 V</button>
-              <button class="opt" type="button" data-field="voltagem" data-value="Ainda não sei, quero ajuda para conferir">Ainda não sei, quero ajuda para conferir</button>
+            <p>Quantos LEDs você quer?</p>
+            <div class="led-counter" role="group" aria-label="Quantidade de LEDs">
+              <button class="led-step" type="button" id="led-minus" aria-label="Diminuir um LED">&minus;</button>
+              <div class="led-value">
+                <input id="led-qty" type="number" inputmode="numeric" pattern="[0-9]*" min="2" max="16" step="1" value="6" aria-label="Quantidade de LEDs (você pode digitar)">
+                <span>LEDs</span>
+              </div>
+              <button class="led-step" type="button" id="led-plus" aria-label="Aumentar um LED">+</button>
             </div>
+            <p class="led-hint" id="led-hint"></p>
+            <button class="btn btn-primary" type="button" id="led-next">Continuar</button>
           </div>
         </div>
       </section>
@@ -441,6 +533,15 @@
               <h3 id="reco-model"></h3>
               <p id="reco-text"></p>
             </div>
+            <div class="volt-opt" id="volt-opt">
+              <p class="mini">Já sabe a voltagem do barco? (opcional)</p>
+              <p class="sub2">A linha Ultraleds atende 12 V e 24 V. Se você não souber, a equipe confere com você no atendimento.</p>
+              <div class="volt-pills" role="group" aria-label="Voltagem do barco (opcional)">
+                <button class="volt-pill" type="button" data-volt="12 V">12 V</button>
+                <button class="volt-pill" type="button" data-volt="24 V">24 V</button>
+                <button class="volt-pill" type="button" data-volt="">Não sei</button>
+              </div>
+            </div>
             <a class="btn btn-wa" id="btn-wa" target="_blank" rel="noopener noreferrer">Receber orçamento no WhatsApp</a>
             <p class="support">Fale direto com a Ultraleds. Sem intermediário.</p>
             <p class="mini">Prefere que a gente chame você?</p>
@@ -453,6 +554,12 @@
               <div class="field"><label for="nome">Nome</label><input id="nome" name="nome" type="text" autocomplete="name" required></div>
               <div class="field"><label for="whatsapp">WhatsApp</label><input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" required></div>
               <div class="field"><label for="cidade">Cidade/UF</label><input id="cidade" name="cidade" type="text" required></div>
+              <details class="opt-extra" id="opt-extra">
+                <summary>Adiantar a proposta (opcional)</summary>
+                <p class="sub2">Se já souber, ajuda a equipe a montar a proposta mais rápido. Pode deixar em branco.</p>
+                <div class="field"><label for="nome-barco">Nome do barco</label><input id="nome-barco" name="nome_barco" type="text" maxlength="60" autocomplete="off"></div>
+                <div class="field"><label for="local-guarda">Onde o barco fica guardado (marina, estaleiro ou cidade)</label><input id="local-guarda" name="local_guarda" type="text" maxlength="80" autocomplete="off"></div>
+              </details>
               <label class="check">
                 <input type="checkbox" id="lgpd" name="lgpd">
                 <span>Autorizo a Ultraleds a tratar meus dados pessoais, inclusive nome e WhatsApp, para responder este pedido de orçamento e prestar atendimento comercial, nos termos da <button type="button" class="privacy-open" data-open-privacy>Política de Privacidade</button>.</span>
@@ -504,7 +611,7 @@
     const CHAPTERS = [
       { index: 1, name: "perfil" },
       { index: 2, name: "cor" },
-      { index: 3, name: "voltagem" },
+      { index: 3, name: "quantidade" },
       { index: 4, name: "docagem" },
       { index: 5, name: "recomendacao" }
     ];
@@ -515,11 +622,14 @@
       perfil: "",
       porte: "",
       cor: "",
-      voltagem: "",
+      voltagem: "",          // opcional: preenchida só no passo final (12 V, 24 V) ou vazia
+      quantidade_leds: null, // vem do contador de LEDs (capítulo 3)
       janela: "",
       nome: "",
       whatsapp: "",
-      cidade_uf: ""
+      cidade_uf: "",
+      nome_barco: "",   // opcional (fim do formulário)
+      local_guarda: ""  // opcional (fim do formulário)
     };
 
     let chapter = 1;
@@ -574,6 +684,10 @@
       }
       return [];
     }
+
+    // Valor aceito pelo funil/Worker quando a pessoa não informa a voltagem (mesma opção do menu do Pipeline).
+    var VOLT_PADRAO = "Ainda não sei, quero ajuda para conferir";
+    function voltagemEnvio() { return answers.voltagem || VOLT_PADRAO; }
 
     function voltageUnknown() {
       return !answers.voltagem || answers.voltagem.indexOf("Ainda não sei") === 0;
@@ -639,9 +753,12 @@
       msg += " Perfil: " + (answers.perfil || "-") +
         ". Porte: " + (answers.porte || "-") +
         ". Cor: " + (answers.cor || "-") +
-        ". Voltagem: " + (answers.voltagem || "-") +
+        ". Quantidade de LEDs: " + (answers.quantidade_leds || "-") +
+        ". Voltagem: " + (answers.voltagem || "a confirmar no atendimento") +
         ". Previsão de instalação: " + (answers.janela || "-") +
         ". Modelo indicado: " + reco.modelo + ".";
+      if (includeContact && answers.nome_barco) msg += " Nome do barco: " + answers.nome_barco + ".";
+      if (includeContact && answers.local_guarda) msg += " Local de guarda: " + answers.local_guarda + ".";
       if (includeContact && reco.dcdc) {
         msg += " Pode ser necessário conversor DC-DC 12V para 24V.";
       }
@@ -670,7 +787,8 @@
         campos: {
           perfil: answers.perfil,
           porte_embarcacao: answers.porte,
-          voltagem: answers.voltagem,
+          voltagem: voltagemEnvio(),
+          quantidade_leds: answers.quantidade_leds,
           cor_desejada: answers.cor,
           janela_docagem: answers.janela,
           modelo_recomendado: reco.modelo,
@@ -678,6 +796,8 @@
           nome: answers.nome,
           whatsapp: answers.whatsapp,
           cidade_uf: answers.cidade_uf,
+          nome_barco: answers.nome_barco,
+          local_guarda: answers.local_guarda,
           origem_codigo: ORIGEM_CODIGO,
           lgpd_aceito: true,
           lgpd_timestamp: new Date().toISOString(),
@@ -727,6 +847,241 @@
     document.addEventListener("touchstart", unlockVideosOnFirstTap, { passive: true });
     document.addEventListener("click", unlockVideosOnFirstTap);
 
+    /*BARCOS_GEOM_START*/
+    var BARCOS = {"30":{"L":280.4,"label":"Até 30 pés","file":"assets/barcos/barco-30.webp","x0":59.58,"x1":340.0,"top":[87.9,85.8,84.6,84.2,83.8,83.3,83.3,83.3,83.8,83.8,83.8,69.2,68.8,68.3,68.3,67.9,67.5,67.5,67.5,67.1,67.1,67.1,66.7,66.7,66.7,66.7,66.2,66.2,66.2,66.2,66.2,66.2,65.8,65.8,65.8,65.8,65.8,65.8,65.8,65.8,65.8,65.8,65.8,65.8,65.4,65.4,65.4,65.4,65.4,65.4,65.4,65.4,65.4,65.0,65.0,65.0,65.0,65.0,65.0,65.0,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.2,64.2,64.2,64.2,64.2,64.2,64.2,64.2,64.2,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,64.2,64.2,64.2,64.2,64.6,64.6,64.6,64.6,64.6,65.0,65.0,65.4,65.8,65.8,66.2,66.2,66.7,67.1,67.5,67.9,68.3,68.8,69.2,69.6,70.0,70.8,71.2,71.7,72.5,73.3,74.2,75.0,75.4,76.7,77.5,78.8,79.6,80.8,82.1,83.3,85.0,86.7,88.3,90.0,91.7,93.8,96.2,99.2],"bot":[112.1,114.2,115.4,116.2,116.7,116.7,116.7,116.2,116.2,116.2,116.2,131.2,131.7,132.1,132.5,132.5,132.9,132.9,133.3,133.3,133.8,133.8,133.8,133.8,133.8,133.8,134.2,134.2,134.2,134.2,134.2,134.2,134.2,134.2,134.2,134.2,134.2,134.2,134.2,134.6,134.6,134.6,134.6,134.6,134.6,135.0,135.0,135.0,135.0,135.0,135.0,135.0,135.4,135.4,135.4,135.4,135.4,135.4,135.4,135.4,135.4,135.4,135.4,135.4,135.4,135.8,135.8,135.8,135.8,135.8,135.8,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.7,136.7,136.7,136.7,136.7,136.7,136.7,136.7,136.7,136.7,136.7,136.7,136.2,136.2,136.2,136.2,136.2,135.8,135.8,135.8,135.4,135.4,135.4,135.0,135.0,134.6,134.6,134.2,134.2,133.8,133.3,132.9,132.5,132.1,131.7,131.2,130.8,130.4,130.0,129.2,128.8,127.9,127.1,126.2,125.4,124.6,123.8,122.9,121.7,120.8,119.2,118.3,117.1,115.4,113.8,112.1,110.0,108.3,106.2,104.2,101.2]},"50":{"L":310.8,"label":"Até 50 pés","file":"assets/barcos/barco-50.webp","x0":44.58,"x1":355.42,"top":[79.6,67.1,65.8,65.8,65.8,65.8,65.4,65.4,65.4,65.4,65.0,64.6,61.7,60.8,60.4,60.4,60.0,59.6,59.6,59.2,59.2,58.8,58.8,58.8,58.3,58.3,58.3,58.3,58.3,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.5,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,58.3,58.3,58.3,58.8,58.8,59.2,59.2,59.6,60.0,60.0,60.0,60.4,60.8,61.2,61.7,62.1,62.5,62.9,63.3,63.8,64.6,65.0,65.8,66.2,67.1,67.9,68.8,69.6,70.4,71.2,72.5,73.3,75.0,76.2,77.5,78.8,80.4,82.1,84.2,85.8,87.9,90.0,92.9,96.2,99.2],"bot":[119.2,131.2,132.5,132.5,132.9,132.9,132.9,133.3,133.3,133.3,133.3,134.2,137.5,138.3,138.8,139.2,139.2,139.6,140.0,140.0,140.4,140.8,140.8,140.8,141.2,141.2,141.2,141.2,141.2,141.2,141.2,141.2,141.2,141.2,141.2,141.2,141.2,141.7,141.7,141.7,141.7,141.7,141.7,141.7,141.7,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,141.7,141.7,141.7,141.7,141.7,141.2,141.2,141.2,141.2,141.2,141.2,140.8,140.8,140.4,140.4,140.0,140.0,139.6,139.2,139.2,138.8,138.3,138.3,137.5,137.5,136.7,136.2,135.8,135.4,134.6,134.2,133.3,132.5,131.7,130.8,130.0,129.2,127.9,127.1,125.8,124.6,123.3,122.1,120.4,118.8,117.1,115.4,112.9,110.8,108.3,105.0,100.0]},"70":{"L":339.6,"label":"Até 70 pés","file":"assets/barcos/barco-70.webp","x0":30.42,"x1":370.0,"top":[89.2,78.3,71.7,69.6,69.2,69.2,68.8,68.3,68.3,67.9,67.5,67.5,67.1,67.1,66.7,66.7,66.2,66.2,65.8,65.8,65.4,65.4,65.0,65.0,64.6,64.6,64.6,64.2,64.2,63.8,63.8,63.8,63.8,63.3,63.3,63.3,63.3,63.3,63.3,62.9,62.9,62.9,62.9,62.9,62.5,62.5,62.5,62.5,62.1,62.1,62.1,62.1,62.1,62.1,61.7,61.7,61.7,61.7,61.7,61.7,61.7,61.7,61.2,60.8,60.4,60.4,60.4,61.2,61.7,61.7,61.7,61.7,61.7,61.7,61.7,61.7,62.1,62.1,62.1,62.1,62.1,62.1,62.1,62.1,62.5,62.5,62.5,62.5,62.9,62.9,62.9,62.9,63.3,63.3,63.3,63.3,63.8,63.8,63.8,64.2,64.2,64.6,65.0,65.0,65.4,65.8,65.8,66.2,66.7,67.1,67.5,67.9,67.9,68.8,69.2,69.6,70.0,70.4,71.2,72.1,72.5,73.3,74.2,75.0,75.8,77.1,77.9,78.8,80.0,81.2,82.5,83.8,85.4,86.7,88.3,90.4,91.7,93.8,96.2,100.0],"bot":[113.3,125.4,132.1,133.3,133.8,134.2,134.6,135.4,135.4,135.4,135.8,135.8,136.2,136.2,136.7,136.7,137.1,137.5,137.5,137.5,137.9,137.9,138.3,138.8,138.8,138.8,139.2,139.6,139.6,139.6,139.6,139.6,140.0,140.0,140.0,140.4,140.4,140.4,140.8,140.8,140.8,140.8,141.2,141.2,141.2,141.2,141.2,141.7,141.7,141.7,141.7,141.7,141.7,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.5,142.9,142.9,142.9,142.9,142.5,142.5,142.5,142.5,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,141.7,141.7,141.7,141.7,141.7,141.7,141.2,141.2,141.2,140.8,140.8,140.8,140.8,140.4,140.4,140.0,140.0,140.0,139.6,139.6,139.2,139.2,138.8,138.8,138.3,138.3,137.9,137.5,137.1,137.1,136.7,136.2,135.8,135.4,135.0,134.6,134.2,133.3,132.9,132.1,131.7,130.8,130.4,129.6,128.8,127.5,126.7,125.4,124.6,123.3,122.1,120.8,119.6,117.9,116.2,114.6,112.9,110.8,108.3,104.6]},"xl":{"L":368.8,"label":"Acima de 70 pés","file":"assets/barcos/barco-xl.webp","x0":15.83,"x1":384.58,"top":[87.9,76.2,75.4,75.4,75.4,75.4,75.0,75.0,75.0,73.8,72.1,71.7,71.2,71.2,71.2,71.2,70.8,70.8,70.8,70.8,70.8,70.8,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.4,70.0,70.0,70.0,70.0,70.0,70.0,70.0,70.0,70.0,70.0,70.0,70.0,70.0,70.0,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,69.6,70.0,70.0,70.0,70.0,70.0,70.0,70.0,70.0,70.4,70.4,70.4,70.4,70.4,70.4,70.8,70.8,71.2,71.2,71.7,71.7,72.1,72.1,72.5,72.9,73.3,73.8,74.2,74.6,75.0,75.8,76.2,77.1,77.5,78.3,79.2,80.0,80.8,81.7,82.9,83.8,85.0,86.7,87.9,89.6,91.2,92.9,95.8,99.2],"bot":[112.1,123.3,124.6,124.6,124.6,124.6,124.6,124.6,124.6,125.8,127.9,128.3,128.3,128.3,128.3,128.3,128.8,128.8,128.8,128.8,128.8,128.8,128.8,128.8,128.8,128.8,128.8,128.8,128.8,128.8,128.8,128.8,128.8,129.2,129.2,129.2,129.2,129.2,129.2,129.2,129.2,129.2,129.2,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,130.0,130.0,130.0,130.0,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.2,129.2,129.2,129.2,129.2,129.2,129.2,129.2,128.8,128.8,128.8,128.8,128.3,128.3,128.3,127.9,127.9,127.5,127.5,127.1,126.7,126.2,125.8,125.4,125.0,124.6,124.2,123.3,122.9,122.5,121.7,120.8,120.0,119.2,118.3,117.1,116.2,115.0,113.8,112.5,110.8,109.2,107.1,104.6,101.2]}};
+    var BARCO_VB = { w: 400, h: 200, cx: 200, cy: 100 };
+    /*BARCOS_GEOM_END*/
+
+    // ---- Contador de LEDs + barco visto de cima ----
+    var COR_LED = {
+      "Azul Royal":  { a: "#2f6bff", b: "#2f6bff", dual: false, k: 1 },
+      "Branco Frio": { a: "#dcefff", b: "#dcefff", dual: false, k: 0.8 },
+      "Ocean Blue":  { a: "#00c8f0", b: "#00c8f0", dual: false, k: 0.95 },
+      "Dual Color":  { a: "#1f5bff", b: "#e6f3ff", dual: true, k: 1 }
+    };
+    // Faixas sugeridas por tamanho do barco (a validar com a equipe técnica antes de publicar).
+    var LED_LIMITES = {
+      "30": { min: 2, max: 12, def: 4 },
+      "50": { min: 2, max: 16, def: 6 },
+      "70": { min: 2, max: 20, def: 10 },
+      "xl": { min: 2, max: 24, def: 8 }
+    };
+    var MAX_SLOTS = 24;
+    var qtyTouched = false;
+    var boatSlots = [];
+    var SVG_NS = "http://www.w3.org/2000/svg";
+
+    function boatKey() {
+      switch (answers.porte) {
+        case "Até 30 pés": return "30";
+        case "Até 50 pés": return "50";
+        case "Até 70 pés": return "70";
+        case "Eu já calculo meu barco em metros": return "xl";
+        default: return "50";
+      }
+    }
+    function ledLimits() { return LED_LIMITES[boatKey()]; }
+
+    // Contorno REAL do casco de cada foto (topo e base por coluna), medido em _ferramentas/processar-fotos.py.
+    function edgeAt(arr, g, x) {
+      var n = arr.length - 1;
+      var t = (x - g.x0) / (g.x1 - g.x0);
+      t = Math.max(0, Math.min(1, t)) * n;
+      var i = Math.floor(t), f = t - i;
+      return i >= n ? arr[n] : arr[i] * (1 - f) + arr[i + 1] * f;
+    }
+
+    function buildBoatSlots() {
+      var glows = document.getElementById("led-glows");
+      var cores = document.getElementById("led-cores");
+      for (var i = 0; i < MAX_SLOTS; i++) {
+        var gg = document.createElementNS(SVG_NS, "g");
+        gg.setAttribute("class", "led-glow");
+        var ca = document.createElementNS(SVG_NS, "ellipse");
+        ca.setAttribute("fill", "url(#led-grad-a)");
+        var cb = document.createElementNS(SVG_NS, "ellipse");
+        cb.setAttribute("fill", "url(#led-grad-b)");
+        gg.appendChild(ca); gg.appendChild(cb);
+        glows.appendChild(gg);
+        var gc = document.createElementNS(SVG_NS, "g");
+        gc.setAttribute("class", "led-core");
+        var ring = document.createElementNS(SVG_NS, "ellipse");
+        ring.setAttribute("rx", "8");
+        ring.setAttribute("ry", "3");
+        ring.setAttribute("fill", "url(#led-core-grad)");
+        gc.appendChild(ring);
+        cores.appendChild(gc);
+        boatSlots.push({ glow: gg, ca: ca, cb: cb, core: gc, ring: ring });
+      }
+      Object.keys(BARCOS).forEach(function (k) { var im = new Image(); im.src = BARCOS[k].file; });
+    }
+
+    // Posição (x, y, lado) do LED i quando há n LEDs no casco (sobre a borda real da foto).
+    function ledPos(g, i, n) {
+      var side = i % 2, k = Math.floor(i / 2);
+      var m = side === 0 ? Math.ceil(n / 2) : Math.floor(n / 2);
+      if (m < 1) m = 1;
+      var span = g.x1 - g.x0;
+      var uA = 0.14 * span, uB = 0.84 * span;
+      var u = uA + (k + 0.5) / m * (uB - uA);
+      var x = g.x0 + u;
+      var sign = side === 0 ? -1 : 1;
+      var y = sign < 0 ? edgeAt(g.top, g, x) : edgeAt(g.bot, g, x);
+      return { x: x, y: y, sign: sign, spacing: (uB - uA) / m };
+    }
+
+    function renderBoat() {
+      var key = boatKey();
+      var g = BARCOS[key];
+      if (!g || !boatSlots.length) return;
+      var n = answers.quantidade_leds || ledLimits().def;
+      var cor = COR_LED[answers.cor] || COR_LED["Azul Royal"];
+      var svg = document.getElementById("boat-svg");
+      svg.style.setProperty("--led-a", cor.a);
+      svg.style.setProperty("--led-b", cor.b);
+      var img = document.getElementById("boat-img");
+      if (img.getAttribute("data-key") !== key) {
+        img.setAttribute("href", g.file);
+        img.setAttribute("data-key", key);
+      }
+      for (var i = 0; i < MAX_SLOTS; i++) {
+        var on = i < n;
+        var p = ledPos(g, i, on ? n : i + 1);
+        var r = Math.max(20, Math.min(40, p.spacing * 0.9)) * cor.k;
+        var s = boatSlots[i];
+        var gx = p.x, gy = p.y + p.sign * 3;
+        s.glow.style.transform = "translate(" + gx.toFixed(1) + "px," + gy.toFixed(1) + "px)";
+        s.core.style.transform = "translate(" + p.x.toFixed(1) + "px," + p.y.toFixed(1) + "px)";
+        var ra = cor.dual ? r * 0.95 : r * 1.2, rb = cor.dual ? r * 0.7 : r * 1.2;
+        s.ca.setAttribute("rx", ra.toFixed(1)); s.ca.setAttribute("ry", (ra * 0.72).toFixed(1));
+        s.cb.setAttribute("rx", rb.toFixed(1)); s.cb.setAttribute("ry", (rb * 0.72).toFixed(1));
+        s.ca.setAttribute("cx", cor.dual ? "-7" : "0");
+        s.cb.setAttribute("cx", cor.dual ? "7" : "0");
+        s.cb.style.display = cor.dual ? "" : "none";
+        s.glow.classList.toggle("is-on", on);
+        s.core.classList.toggle("is-on", on);
+      }
+      var wmx = (g.x0 + g.x1) / 2, wsp = (g.x1 - g.x0) * 0.46;
+      var wo = (0.10 + 0.42 * Math.min(1, n / 16)).toFixed(2);
+      [["wash-top", edgeAt(g.top, g, wmx) - 1], ["wash-bot", edgeAt(g.bot, g, wmx) + 1]].forEach(function (w) {
+        var e = document.getElementById(w[0]);
+        e.setAttribute("cx", wmx.toFixed(1)); e.setAttribute("cy", w[1].toFixed(1));
+        e.setAttribute("rx", wsp.toFixed(1)); e.setAttribute("ry", "20"); e.setAttribute("opacity", wo);
+        e.style.mixBlendMode = "screen";
+      });
+      var aura = document.getElementById("boat-aura");
+      aura.setAttribute("opacity", (0.12 + 0.5 * Math.min(1, n / 14)).toFixed(2));
+      var a = Math.ceil(n / 2), b = Math.floor(n / 2);
+      document.getElementById("boat-caption").innerHTML =
+        "<strong>" + n + (n === 1 ? " LED" : " LEDs") + "</strong> no casco (" +
+        (a === b ? a + " de cada lado" : a + " de um lado e " + b + " do outro") + ") · " + g.label +
+        "<br>Ilustração. A posição final é definida na avaliação do seu barco.";
+    }
+
+    function clampQty(v) {
+      var lim = ledLimits();
+      v = Math.round(Number(v));
+      if (!isFinite(v)) v = lim.def;
+      return Math.max(lim.min, Math.min(lim.max, v));
+    }
+
+    function updateCounterUi() {
+      var lim = ledLimits();
+      var n = answers.quantidade_leds || lim.def;
+      document.getElementById("led-minus").disabled = n <= lim.min;
+      document.getElementById("led-plus").disabled = n >= lim.max;
+      var hint = document.getElementById("led-hint");
+      var txt = "Sugestão inicial para o seu barco: " + lim.def + " (de " + lim.min + " a " + lim.max + "). A equipe confirma a quantidade certa no atendimento.";
+      hint.textContent = txt + " ";
+      if (n !== lim.def) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = "Usar sugestão";
+        b.addEventListener("click", function () { setQty(lim.def, false); });
+        hint.appendChild(b);
+      }
+    }
+
+    function setQty(v, fromTyping) {
+      var n = clampQty(v);
+      answers.quantidade_leds = n;
+      qtyTouched = true;
+      var input = document.getElementById("led-qty");
+      if (!fromTyping) input.value = String(n);
+      updateCounterUi();
+      renderBoat();
+    }
+
+    function setupCounter() {
+      var lim = ledLimits();
+      var input = document.getElementById("led-qty");
+      input.min = String(lim.min);
+      input.max = String(lim.max);
+      if (!qtyTouched || !answers.quantidade_leds) {
+        answers.quantidade_leds = lim.def;
+      } else {
+        answers.quantidade_leds = clampQty(answers.quantidade_leds);
+      }
+      input.value = String(answers.quantidade_leds);
+      updateCounterUi();
+      renderBoat();
+    }
+
+    (function initCounter() {
+      buildBoatSlots();
+      var minus = document.getElementById("led-minus");
+      var plus = document.getElementById("led-plus");
+      var input = document.getElementById("led-qty");
+      var holdTimer = null, holdInt = null;
+      function step(d) { setQty((answers.quantidade_leds || ledLimits().def) + d, false); }
+      function startHold(d, ev) {
+        if (ev && ev.cancelable && ev.type !== "mousedown") ev.preventDefault();
+        step(d);
+        stopHold();
+        holdTimer = setTimeout(function () { holdInt = setInterval(function () { step(d); }, 140); }, 420);
+      }
+      function stopHold() { clearTimeout(holdTimer); clearInterval(holdInt); holdTimer = holdInt = null; }
+      [[minus, -1], [plus, 1]].forEach(function (pair) {
+        var el = pair[0], d = pair[1];
+        el.addEventListener("pointerdown", function (e) { if (e.button && e.button !== 0) return; startHold(d, e); });
+        ["pointerup", "pointerleave", "pointercancel", "blur"].forEach(function (t) { el.addEventListener(t, stopHold); });
+        el.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); step(d); } });
+        el.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+      });
+      input.addEventListener("input", function () {
+        var raw = input.value.replace(/\D/g, "");
+        if (raw === "") return;
+        var lim = ledLimits();
+        var v = Number(raw);
+        if (v >= lim.min && v <= lim.max) setQty(v, true);
+      });
+      function commitInput() { setQty(input.value === "" ? ledLimits().def : input.value, false); }
+      input.addEventListener("change", commitInput);
+      input.addEventListener("blur", commitInput);
+      input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); input.blur(); } });
+      document.getElementById("led-next").addEventListener("click", function () {
+        commitInput();
+        if (!musicStarted && !userMuted) startMusic();
+        pushEvent("stories_qual_answer", {
+          chapter_index: 3,
+          chapter_name: "quantidade",
+          question: "quantidade_leds",
+          answer: answers.quantidade_leds,
+          sugestao_inicial: ledLimits().def
+        });
+        showChapter(4, "option");
+      });
+      document.querySelectorAll(".volt-pill").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          answers.voltagem = pill.getAttribute("data-volt");
+          pushEvent("stories_qual_answer", {
+            chapter_index: 5, chapter_name: "recomendacao", question: "voltagem",
+            answer: answers.voltagem || "nao_sei"
+          });
+          renderReco();
+        });
+      });
+    })();
+
     function showChapter(next, method) {
       var prev = chapter;
       var prevName = CHAPTERS[prev - 1].name;
@@ -755,6 +1110,7 @@
             ? "Qual é o porte da embarcação?"
             : "Qual é o porte mais comum que você atende?";
       }
+      if (chapter === 3) setupCounter();
       if (chapter === 5) renderReco();
       syncChapterVideos();
       pushEvent("stories_chapter_view", {
@@ -768,12 +1124,17 @@
     function renderReco() {
       var reco = recommend();
       document.getElementById("reco-model").textContent = reco.modelo;
-      document.getElementById("reco-text").textContent = reco.texto;
+      document.getElementById("reco-text").textContent = reco.texto +
+        (answers.quantidade_leds ? " Você montou " + answers.quantidade_leds + " LEDs; a equipe confirma a quantidade final no atendimento." : "");
+      document.querySelectorAll(".volt-pill").forEach(function (p) {
+        p.classList.toggle("is-on", p.getAttribute("data-volt") === answers.voltagem);
+      });
       var chips = [
         "Perfil: " + (answers.perfil || "-"),
         "Porte: " + (answers.porte || "-"),
         "Cor: " + (answers.cor || "-"),
-        "Voltagem: " + (answers.voltagem || "-"),
+        "LEDs: " + (answers.quantidade_leds || "-"),
+        "Voltagem: " + (answers.voltagem || "a confirmar"),
         "Prazo: " + (answers.janela || "-")
       ];
       document.getElementById("chips").innerHTML = chips.map(function (c) {
@@ -805,7 +1166,6 @@
       }
       if (field === "porte") showChapter(2, "option");
       if (field === "cor") showChapter(3, "option");
-      if (field === "voltagem") showChapter(4, "option");
       if (field === "janela") showChapter(5, "option");
     }
 
@@ -835,7 +1195,8 @@
         perfil: answers.perfil,
         porte_embarcacao: answers.porte,
         cor_desejada: answers.cor,
-        voltagem: answers.voltagem,
+        quantidade_leds: answers.quantidade_leds,
+        voltagem: voltagemEnvio(),
         janela_docagem: answers.janela
       });
     }
@@ -896,8 +1257,18 @@
       formErro.textContent = FORM_ERRO_PADRAO;
     }
 
+    // Só para testar localmente: em file:// ou localhost o formulário NÃO envia lead de verdade.
+    // Em qualquer outro endereço (preview publicado) o comportamento é o mesmo de antes.
+    var IS_LOCAL = location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+
     function sendLeadToCrm(payload) {
       return new Promise(function (resolve) {
+        if (IS_LOCAL) {
+          window.__ultimoPayload = payload;
+          console.info("[teste local] lead NÃO enviado ao Worker");
+          resolve({ ok: true, status: 201, fields: [] });
+          return;
+        }
         if (!LEADS_ENDPOINT || typeof window.fetch !== "function") {
           resolve({ ok: false, reason: "no_endpoint" });
           return;
@@ -942,6 +1313,8 @@
       delete campos.nome;
       delete campos.whatsapp;
       delete campos.cidade_uf;
+      delete campos.nome_barco;
+      delete campos.local_guarda;
       return { funil: payload.funil, etapa: payload.etapa, tags: payload.tags, campos: campos };
     }
 
@@ -983,6 +1356,8 @@
       answers.nome = nome;
       answers.whatsapp = wa;
       answers.cidade_uf = cidade;
+      answers.nome_barco = document.getElementById("nome-barco").value.trim();
+      answers.local_guarda = document.getElementById("local-guarda").value.trim();
 
       var payload = buildPayload();
       payload.website = hpEl ? hpEl.value : "";
