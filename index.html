@@ -433,7 +433,7 @@
               <button class="opt" type="button" data-field="porte" data-value="Até 30 pés">Até 30 pés</button>
               <button class="opt" type="button" data-field="porte" data-value="Até 50 pés">Até 50 pés</button>
               <button class="opt" type="button" data-field="porte" data-value="Até 70 pés">Até 70 pés</button>
-              <button class="opt" type="button" data-field="porte" data-value="Eu já calculo meu barco em metros">Eu já calculo meu barco em metros</button>
+              <button class="opt" type="button" data-field="porte" data-value="120 pés">120 pés</button>
             </div>
           </div>
         </div>
@@ -479,6 +479,7 @@
                 <radialGradient id="led-grad-b"><stop offset="0" style="stop-color:var(--led-b);stop-opacity:0.95"/><stop offset="0.22" style="stop-color:var(--led-b);stop-opacity:0.68"/><stop offset="0.48" style="stop-color:var(--led-b);stop-opacity:0.32"/><stop offset="0.74" style="stop-color:var(--led-b);stop-opacity:0.1"/><stop offset="1" style="stop-color:var(--led-b);stop-opacity:0"/></radialGradient>
                 <radialGradient id="led-core-grad"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.3" style="stop-color:var(--led-a);stop-opacity:0.95"/><stop offset="1" style="stop-color:var(--led-a);stop-opacity:0"/></radialGradient>
                 <radialGradient id="boat-aura-grad" cx="0.5" cy="0.5" r="0.5"><stop offset="0" style="stop-color:var(--led-a);stop-opacity:0.55"/><stop offset="1" style="stop-color:var(--led-a);stop-opacity:0"/></radialGradient>
+                <filter id="cone-soft" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur in="SourceGraphic" stdDeviation="0.9"/></filter>
               </defs>
               <ellipse class="boat-aura" id="boat-aura" cx="200" cy="100" rx="210" ry="110" fill="url(#boat-aura-grad)" opacity="0"/>
               <ellipse id="wash-top" fill="url(#led-grad-a)" opacity="0"/><ellipse id="wash-bot" fill="url(#led-grad-a)" opacity="0"/>
@@ -704,7 +705,7 @@
     }
 
     function rotaTags() {
-      if (answers.perfil === "Estaleiro ou marina" || answers.porte === "Eu já calculo meu barco em metros") {
+      if (answers.perfil === "Estaleiro ou marina" || answers.porte === "120 pés") {
         return ["rota:closer"];
       }
       return [];
@@ -753,7 +754,7 @@
         };
       }
 
-      if (v12 && (porte === "Até 50 pés" || porte === "Até 70 pés" || porte === "Eu já calculo meu barco em metros")) {
+      if (v12 && (porte === "Até 50 pés" || porte === "Até 70 pés" || porte === "120 pés")) {
         return {
           modelo: "UL5000 ou UL9000",
           texto: "O UL5000 segue em 12 V direto. O UL9000 é 24 V, ou 12 V com conversor DC-DC. A gente valida a voltagem e a quantidade no WhatsApp.",
@@ -875,7 +876,7 @@
     document.addEventListener("click", unlockVideosOnFirstTap);
 
     /*BARCOS_GEOM_START*/
-    var BARCOS = {"30":{"L":280.8,"label":"Até 30 pés","file":"assets/barcos/barco-30.webp","x0":59.58,"x1":340.42,"top":[87.5,84.6,83.3,82.5,82.1,81.7,81.7,81.7,82.1,82.5,82.5,82.5,69.6,68.3,67.9,67.5,67.1,67.1,66.7,66.7,66.2,66.2,65.8,65.8,65.8,65.8,65.8,65.8,65.8,65.4,65.4,65.4,65.4,65.4,65.4,65.4,65.4,65.0,65.0,65.0,65.0,65.0,65.0,65.0,65.0,65.0,65.0,65.0,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.2,64.2,64.2,64.2,64.2,64.2,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,64.2,64.2,64.2,64.6,64.6,64.6,65.0,65.0,65.4,65.4,65.8,66.2,66.2,66.7,67.1,67.5,67.5,67.9,68.3,68.8,69.6,70.0,70.4,70.8,71.7,72.5,72.9,73.8,74.6,75.4,76.2,77.1,78.3,79.2,80.4,81.7,82.9,84.2,85.8,87.1,89.2,90.8,92.5,95.0,97.1,100.0],"bot":[112.1,113.8,115.0,115.8,116.2,116.2,116.2,116.2,116.2,115.8,115.8,115.8,131.2,131.7,132.1,132.5,132.5,132.9,132.9,133.3,133.3,133.3,133.8,133.8,133.8,133.8,133.8,133.8,133.8,133.8,133.8,134.2,134.2,134.2,134.2,134.2,134.2,134.2,134.2,134.6,134.6,134.6,134.6,134.6,134.6,134.6,134.6,134.6,134.6,135.0,135.0,135.0,135.0,135.0,135.0,135.0,135.0,135.0,135.0,135.0,135.0,135.4,135.4,135.4,135.4,135.4,135.8,135.8,135.8,135.8,135.8,135.8,135.8,135.8,135.8,135.8,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,135.8,135.8,135.8,135.8,135.4,135.4,135.0,135.0,135.0,134.6,134.6,134.2,133.8,133.8,133.3,132.9,132.9,132.5,132.1,131.7,131.2,130.8,130.4,130.0,129.2,128.8,127.9,127.1,126.7,125.8,125.0,124.2,123.3,122.1,120.8,119.6,118.8,117.5,115.8,114.2,112.5,110.8,109.2,107.1,104.6,102.1]},"50":{"L":312.1,"label":"Até 50 pés","file":"assets/barcos/barco-50.webp","x0":44.17,"x1":356.25,"top":[84.6,67.9,65.0,64.6,64.6,64.6,64.6,64.2,64.2,64.2,64.2,64.2,61.2,60.0,59.6,59.2,58.8,58.3,58.3,57.9,57.5,57.5,57.5,57.1,57.1,57.1,57.1,57.1,57.1,56.7,56.7,56.7,56.7,56.7,56.2,56.2,56.2,56.2,56.2,56.2,56.2,56.2,55.8,55.8,55.8,55.8,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.8,55.8,55.8,55.8,56.2,56.2,56.2,56.2,56.2,56.7,56.7,57.1,57.1,57.1,57.1,57.5,57.5,57.5,57.9,58.3,58.8,58.8,59.2,59.6,60.0,60.4,60.8,61.2,61.7,62.5,62.9,63.3,64.2,64.6,65.4,66.2,66.7,67.9,68.8,69.6,70.4,71.7,72.5,73.8,75.0,76.7,77.9,79.6,81.2,82.9,85.0,87.1,89.2,92.1,94.6,98.3,100.8],"bot":[114.2,130.0,133.3,133.8,133.8,134.2,134.2,134.2,134.2,134.2,134.6,134.6,137.9,139.2,139.6,140.0,140.4,140.8,140.8,141.2,141.7,141.7,142.1,142.1,142.1,142.5,142.5,142.5,142.5,142.5,142.5,142.5,142.5,142.9,142.9,142.9,142.9,143.3,143.3,143.3,143.3,143.3,143.3,143.3,143.8,143.8,143.8,143.8,143.8,143.8,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.6,144.6,144.6,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,143.8,143.8,143.8,143.8,143.3,143.3,143.3,143.3,142.9,142.9,142.5,142.5,142.1,142.1,141.7,141.2,141.2,140.8,140.4,140.0,139.6,139.2,138.8,138.3,137.9,137.5,137.1,136.2,135.8,135.0,134.2,133.3,132.9,132.1,130.8,130.0,128.8,127.5,126.7,125.0,123.8,122.1,120.4,119.2,116.7,115.0,105.0,102.1,101.7,101.2,101.2]},"70":{"L":340.0,"label":"Até 70 pés","file":"assets/barcos/barco-70.webp","x0":30.0,"x1":370.0,"top":[91.7,76.7,68.8,66.2,65.8,65.4,65.0,64.6,64.6,64.2,63.8,63.8,63.8,63.3,62.9,62.5,62.1,61.7,61.7,61.7,61.2,61.2,61.2,60.8,60.8,60.8,60.4,60.4,60.4,60.4,60.4,60.4,60.0,60.0,59.6,59.6,59.6,59.6,59.6,59.2,59.2,59.2,58.8,58.8,58.8,58.8,58.8,58.8,58.8,58.8,58.8,58.3,58.3,58.3,58.3,58.3,58.3,58.3,58.3,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,58.3,58.3,58.3,58.3,58.3,58.3,58.8,58.8,58.8,58.8,58.8,58.8,58.8,58.8,59.2,59.2,59.6,59.6,59.6,59.6,60.0,60.0,60.4,60.4,60.4,60.8,61.2,61.2,61.7,61.7,62.1,62.5,62.5,62.9,63.3,63.3,63.8,64.2,64.6,64.6,65.4,65.4,66.2,66.7,67.1,67.5,68.3,68.8,69.6,70.0,70.8,71.7,72.5,73.8,74.6,75.8,76.7,77.9,79.2,80.4,81.7,83.3,85.0,86.7,88.8,90.4,92.9,95.4,99.2],"bot":[107.1,122.9,130.0,132.9,133.3,133.8,134.2,134.6,135.0,135.0,135.4,135.8,135.8,136.2,136.7,137.1,137.1,137.5,137.9,138.3,138.8,138.8,138.8,138.8,138.8,138.8,139.2,139.2,139.2,139.2,139.2,139.6,139.6,139.6,140.0,140.0,140.0,140.0,140.4,140.4,140.4,140.8,140.8,140.8,141.2,141.2,141.2,141.2,141.2,141.2,141.7,141.7,141.7,141.7,141.7,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,141.7,141.7,141.7,141.7,141.2,141.2,141.2,141.2,140.8,140.8,140.4,140.4,140.0,140.0,140.0,140.0,139.6,139.6,139.2,139.2,138.8,138.8,138.3,137.9,137.9,137.5,137.1,136.7,136.2,136.2,135.4,135.0,134.6,134.2,133.8,132.9,132.5,131.7,131.2,130.4,129.6,128.8,127.5,126.7,125.4,124.6,123.3,122.1,120.4,119.2,117.5,115.8,113.8,112.1,110.0,107.1,103.3]},"xl":{"L":368.8,"label":"Acima de 70 pés","file":"assets/barcos/barco-xl.webp","x0":15.83,"x1":384.58,"top":[92.9,79.6,75.0,74.6,74.6,74.6,74.6,74.6,74.6,74.6,73.3,71.2,70.8,70.4,70.4,70.4,70.4,70.0,70.0,69.6,69.6,69.6,69.6,69.6,69.6,69.2,69.2,69.2,69.2,69.2,69.2,69.2,69.2,69.2,69.2,69.2,69.2,68.8,68.8,68.8,68.3,68.3,68.3,68.3,68.3,68.3,68.3,67.9,67.9,67.9,67.9,67.9,67.9,67.9,67.9,67.9,67.9,67.5,67.5,67.5,67.5,67.5,67.5,67.5,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.1,67.5,67.5,67.5,67.5,67.5,67.5,67.9,67.9,67.9,67.9,67.9,67.9,67.9,68.3,68.3,68.3,68.8,68.8,69.2,69.2,69.2,69.6,70.0,70.0,70.4,70.4,70.8,71.2,71.7,72.1,72.5,72.9,73.8,74.2,74.6,75.4,75.8,76.7,77.5,78.3,79.2,80.0,80.8,82.1,83.3,84.6,86.2,87.5,89.2,90.8,92.9,95.8,99.2],"bot":[116.2,124.2,124.6,124.6,124.6,125.0,125.0,125.0,125.0,125.0,127.9,128.3,128.8,128.8,128.8,128.8,128.8,129.2,129.2,129.2,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,129.6,130.0,130.0,130.0,130.0,130.0,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.4,130.8,130.8,130.8,130.8,130.8,130.8,130.8,131.7,131.7,131.7,132.1,132.1,132.5,132.5,132.9,132.9,132.9,132.5,131.7,131.2,131.2,131.2,131.2,130.8,130.8,130.8,130.8,130.8,130.8,130.8,130.8,130.8,130.8,130.8,130.8,130.4,130.4,130.4,130.4,130.4,130.4,130.0,130.0,130.0,129.6,129.6,129.6,129.2,128.8,128.8,128.3,127.9,127.5,127.1,126.7,126.2,125.8,125.4,124.6,124.2,123.3,122.5,122.1,121.2,120.4,119.6,118.3,117.5,116.2,114.6,113.3,111.7,110.0,107.9,105.4,102.1]}};
+    var BARCOS = {"30":{"L":280.8,"label":"Até 30 pés","file":"assets/barcos/barco-30.webp","x0":59.58,"x1":340.42,"top":[87.5,84.6,83.3,82.5,82.1,81.7,81.7,81.7,82.1,82.5,82.5,82.5,69.6,68.3,67.9,67.5,67.1,67.1,66.7,66.7,66.2,66.2,65.8,65.8,65.8,65.8,65.8,65.8,65.8,65.4,65.4,65.4,65.4,65.4,65.4,65.4,65.4,65.0,65.0,65.0,65.0,65.0,65.0,65.0,65.0,65.0,65.0,65.0,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.6,64.2,64.2,64.2,64.2,64.2,64.2,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,63.8,64.2,64.2,64.2,64.6,64.6,64.6,65.0,65.0,65.4,65.4,65.8,66.2,66.2,66.7,67.1,67.5,67.5,67.9,68.3,68.8,69.6,70.0,70.4,70.8,71.7,72.5,72.9,73.8,74.6,75.4,76.2,77.1,78.3,79.2,80.4,81.7,82.9,84.2,85.8,87.1,89.2,90.8,92.5,95.0,97.1,100.0],"bot":[112.1,113.8,115.0,115.8,116.2,116.2,116.2,116.2,116.2,115.8,115.8,115.8,131.2,131.7,132.1,132.5,132.5,132.9,132.9,133.3,133.3,133.3,133.8,133.8,133.8,133.8,133.8,133.8,133.8,133.8,133.8,134.2,134.2,134.2,134.2,134.2,134.2,134.2,134.2,134.6,134.6,134.6,134.6,134.6,134.6,134.6,134.6,134.6,134.6,135.0,135.0,135.0,135.0,135.0,135.0,135.0,135.0,135.0,135.0,135.0,135.0,135.4,135.4,135.4,135.4,135.4,135.8,135.8,135.8,135.8,135.8,135.8,135.8,135.8,135.8,135.8,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,136.2,135.8,135.8,135.8,135.8,135.4,135.4,135.0,135.0,135.0,134.6,134.6,134.2,133.8,133.8,133.3,132.9,132.9,132.5,132.1,131.7,131.2,130.8,130.4,130.0,129.2,128.8,127.9,127.1,126.7,125.8,125.0,124.2,123.3,122.1,120.8,119.6,118.8,117.5,115.8,114.2,112.5,110.8,109.2,107.1,104.6,102.1]},"50":{"L":312.1,"label":"Até 50 pés","file":"assets/barcos/barco-50.webp","x0":44.17,"x1":356.25,"top":[84.6,67.9,65.0,64.6,64.6,64.6,64.6,64.2,64.2,64.2,64.2,64.2,61.2,60.0,59.6,59.2,58.8,58.3,58.3,57.9,57.5,57.5,57.5,57.1,57.1,57.1,57.1,57.1,57.1,56.7,56.7,56.7,56.7,56.7,56.2,56.2,56.2,56.2,56.2,56.2,56.2,56.2,55.8,55.8,55.8,55.8,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.4,55.8,55.8,55.8,55.8,56.2,56.2,56.2,56.2,56.2,56.7,56.7,57.1,57.1,57.1,57.1,57.5,57.5,57.5,57.9,58.3,58.8,58.8,59.2,59.6,60.0,60.4,60.8,61.2,61.7,62.5,62.9,63.3,64.2,64.6,65.4,66.2,66.7,67.9,68.8,69.6,70.4,71.7,72.5,73.8,75.0,76.7,77.9,79.6,81.2,82.9,85.0,87.1,89.2,92.1,94.6,98.3,100.8],"bot":[114.2,130.0,133.3,133.8,133.8,134.2,134.2,134.2,134.2,134.2,134.6,134.6,137.9,139.2,139.6,140.0,140.4,140.8,140.8,141.2,141.7,141.7,142.1,142.1,142.1,142.5,142.5,142.5,142.5,142.5,142.5,142.5,142.5,142.9,142.9,142.9,142.9,143.3,143.3,143.3,143.3,143.3,143.3,143.3,143.8,143.8,143.8,143.8,143.8,143.8,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.6,144.6,144.6,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,144.2,143.8,143.8,143.8,143.8,143.3,143.3,143.3,143.3,142.9,142.9,142.5,142.5,142.1,142.1,141.7,141.2,141.2,140.8,140.4,140.0,139.6,139.2,138.8,138.3,137.9,137.5,137.1,136.2,135.8,135.0,134.2,133.3,132.9,132.1,130.8,130.0,128.8,127.5,126.7,125.0,123.8,122.1,120.4,119.2,116.7,115.0,105.0,102.1,101.7,101.2,101.2]},"70":{"L":340.0,"label":"Até 70 pés","file":"assets/barcos/barco-70.webp","x0":30.0,"x1":370.0,"top":[91.7,76.7,68.8,66.2,65.8,65.4,65.0,64.6,64.6,64.2,63.8,63.8,63.8,63.3,62.9,62.5,62.1,61.7,61.7,61.7,61.2,61.2,61.2,60.8,60.8,60.8,60.4,60.4,60.4,60.4,60.4,60.4,60.0,60.0,59.6,59.6,59.6,59.6,59.6,59.2,59.2,59.2,58.8,58.8,58.8,58.8,58.8,58.8,58.8,58.8,58.8,58.3,58.3,58.3,58.3,58.3,58.3,58.3,58.3,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,57.9,58.3,58.3,58.3,58.3,58.3,58.3,58.8,58.8,58.8,58.8,58.8,58.8,58.8,58.8,59.2,59.2,59.6,59.6,59.6,59.6,60.0,60.0,60.4,60.4,60.4,60.8,61.2,61.2,61.7,61.7,62.1,62.5,62.5,62.9,63.3,63.3,63.8,64.2,64.6,64.6,65.4,65.4,66.2,66.7,67.1,67.5,68.3,68.8,69.6,70.0,70.8,71.7,72.5,73.8,74.6,75.8,76.7,77.9,79.2,80.4,81.7,83.3,85.0,86.7,88.8,90.4,92.9,95.4,99.2],"bot":[107.1,122.9,130.0,132.9,133.3,133.8,134.2,134.6,135.0,135.0,135.4,135.8,135.8,136.2,136.7,137.1,137.1,137.5,137.9,138.3,138.8,138.8,138.8,138.8,138.8,138.8,139.2,139.2,139.2,139.2,139.2,139.6,139.6,139.6,140.0,140.0,140.0,140.0,140.4,140.4,140.4,140.8,140.8,140.8,141.2,141.2,141.2,141.2,141.2,141.2,141.7,141.7,141.7,141.7,141.7,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.1,141.7,141.7,141.7,141.7,141.2,141.2,141.2,141.2,140.8,140.8,140.4,140.4,140.0,140.0,140.0,140.0,139.6,139.6,139.2,139.2,138.8,138.8,138.3,137.9,137.9,137.5,137.1,136.7,136.2,136.2,135.4,135.0,134.6,134.2,133.8,132.9,132.5,131.7,131.2,130.4,129.6,128.8,127.5,126.7,125.4,124.6,123.3,122.1,120.4,119.2,117.5,115.8,113.8,112.1,110.0,107.1,103.3]},"xl":{"L":368.8,"label":"120 pés","file":"assets/barcos/barco-xl.webp","x0":15.42,"x1":384.17,"top":[93.8,77.1,68.3,64.6,63.8,62.9,62.9,62.5,62.1,61.7,61.7,61.2,61.2,60.8,60.4,60.4,59.6,59.2,59.2,58.8,58.8,58.8,58.3,58.3,58.3,58.3,58.3,57.9,57.9,57.9,57.9,57.9,57.9,57.5,57.5,57.5,57.5,57.5,57.1,57.1,57.1,57.1,57.1,57.1,57.1,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,56.7,57.1,57.1,57.1,57.1,57.5,57.5,57.5,57.5,57.5,57.9,57.9,57.9,57.9,58.3,58.3,58.8,58.8,58.8,59.2,59.2,59.6,59.6,60.0,60.0,60.4,60.4,60.8,61.2,61.7,61.7,62.1,62.5,62.9,62.9,63.8,63.8,64.2,65.0,65.4,65.8,66.2,67.1,67.5,68.3,68.8,69.6,70.4,71.2,72.1,72.9,73.8,75.0,75.8,77.5,78.3,79.6,81.2,82.5,84.2,85.8,87.5,89.6,91.2,93.3,95.8,99.2],"bot":[107.1,124.2,132.9,136.7,137.5,137.9,138.3,138.8,139.2,139.2,139.6,140.0,140.0,140.4,140.4,140.8,141.2,141.2,141.7,141.7,142.1,142.5,142.5,142.5,142.5,142.1,142.1,142.1,142.1,142.1,142.1,142.1,142.5,142.5,142.5,142.5,142.5,142.5,142.5,142.9,142.9,142.9,142.9,142.9,142.9,142.9,142.9,143.3,143.3,143.3,143.3,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.8,143.3,143.3,143.3,143.3,142.9,142.9,142.9,142.9,142.9,142.5,142.5,142.5,142.5,142.1,142.1,141.7,141.7,141.7,141.2,141.2,140.8,140.8,140.4,140.4,140.0,140.0,139.6,139.2,138.8,138.8,138.3,137.9,137.5,137.1,136.7,136.2,135.8,135.0,134.6,134.2,133.3,132.5,132.1,131.2,130.4,129.6,128.8,127.5,126.7,125.4,124.2,122.9,121.7,120.0,118.8,117.1,115.4,113.3,111.2,109.2,106.7,103.3]}};
     var BARCO_VB = { w: 400, h: 200, cx: 200, cy: 100 };
     /*BARCOS_GEOM_END*/
 
@@ -889,12 +890,12 @@
     // Faixas por tamanho do barco (ESTIMATIVA, a validar com a equipe técnica).
     // Popa: de 1 em 1. Laterais: sempre par (1 de cada lado), primeiro par perto da popa, avançando para a proa.
     var LED_LIMITES = {
-      "30": { popa: { min: 0, max: 2, def: 2 }, lat: { min: 2, max: 12, def: 4 } },
-      "50": { popa: { min: 0, max: 3, def: 2 }, lat: { min: 2, max: 16, def: 6 } },
-      "70": { popa: { min: 0, max: 4, def: 2 }, lat: { min: 2, max: 20, def: 8 } },
-      "xl": { popa: { min: 0, max: 4, def: 3 }, lat: { min: 2, max: 24, def: 10 } }
+      "30": { popa: { min: 0, max: 3, def: 2 }, lat: { min: 2, max: 12, def: 4 } },
+      "50": { popa: { min: 0, max: 4, def: 4 }, lat: { min: 2, max: 16, def: 6 } },
+      "70": { popa: { min: 0, max: 6, def: 5 }, lat: { min: 2, max: 20, def: 8 } },
+      "xl": { popa: { min: 0, max: 8, def: 6 }, lat: { min: 2, max: 24, def: 10 } } // 120 pés: faixas da popa ESTIMATIVA (Januario, 29/11)
     };
-    var MAX_POPA = 4, MAX_LAT = 24;
+    var MAX_POPA = 8, MAX_LAT = 24;
     var touched = { popa: false, lat: false };
     var latSlots = [], popaSlots = [];
     var SVG_NS = "http://www.w3.org/2000/svg";
@@ -904,7 +905,7 @@
         case "Até 30 pés": return "30";
         case "Até 50 pés": return "50";
         case "Até 70 pés": return "70";
-        case "Eu já calculo meu barco em metros": return "xl";
+        case "120 pés": return "xl";
         default: return "50";
       }
     }
@@ -935,16 +936,37 @@
       return g._transom;
     }
 
-    function makeSlot(glowsEl, coresEl) {
+    function coneStops(grad, colorVar) {
+      function stop(off, op) {
+        var s = document.createElementNS(SVG_NS, "stop");
+        s.setAttribute("offset", String(off));
+        s.setAttribute("style", "stop-color:var(" + colorVar + ");stop-opacity:" + op);
+        grad.appendChild(s);
+      }
+      // degradê suave e longo na água
+      stop(0, 0.92); stop(0.16, 0.62); stop(0.38, 0.32); stop(0.64, 0.12); stop(0.86, 0.04); stop(1, 0);
+    }
+    function makeConeGradient(id, colorVar) {
+      var defs = document.getElementById("boat-svg").querySelector("defs");
+      var g = document.createElementNS(SVG_NS, "radialGradient");
+      g.id = id;
+      g.setAttribute("gradientUnits", "userSpaceOnUse");
+      coneStops(g, colorVar);
+      defs.appendChild(g);
+      return g;
+    }
+    function makeSlot(glowsEl, coresEl, id) {
       var gg = document.createElementNS(SVG_NS, "g");
       gg.setAttribute("class", "led-glow");
-      var halo = document.createElementNS(SVG_NS, "ellipse");
-      halo.setAttribute("fill", "url(#led-halo-a)");
-      var ca = document.createElementNS(SVG_NS, "ellipse");
-      ca.setAttribute("fill", "url(#led-grad-a)");
-      var cb = document.createElementNS(SVG_NS, "ellipse");
-      cb.setAttribute("fill", "url(#led-grad-b)");
-      gg.appendChild(halo); gg.appendChild(ca); gg.appendChild(cb);
+      var gradA = makeConeGradient("cone-a-" + id, "--led-a");
+      var gradB = makeConeGradient("cone-b-" + id, "--led-b");
+      var ca = document.createElementNS(SVG_NS, "path");
+      ca.setAttribute("fill", "url(#cone-a-" + id + ")");
+      ca.setAttribute("filter", "url(#cone-soft)");
+      var cb = document.createElementNS(SVG_NS, "path");
+      cb.setAttribute("fill", "url(#cone-b-" + id + ")");
+      cb.setAttribute("filter", "url(#cone-soft)");
+      gg.appendChild(ca); gg.appendChild(cb);
       glowsEl.appendChild(gg);
       var gc = document.createElementNS(SVG_NS, "g");
       gc.setAttribute("class", "led-core");
@@ -952,14 +974,14 @@
       ring.setAttribute("fill", "url(#led-core-grad)");
       gc.appendChild(ring);
       coresEl.appendChild(gc);
-      return { glow: gg, halo: halo, ca: ca, cb: cb, core: gc, ring: ring };
+      return { glow: gg, ca: ca, cb: cb, gradA: gradA, gradB: gradB, core: gc, ring: ring };
     }
 
     function buildBoatSlots() {
       var glows = document.getElementById("led-glows");
       var cores = document.getElementById("led-cores");
-      for (var i = 0; i < MAX_LAT; i++) { var s = makeSlot(glows, cores); s.glow.setAttribute("data-kind", "lat"); s.core.setAttribute("data-kind", "lat"); latSlots.push(s); }
-      for (var j = 0; j < MAX_POPA; j++) { var q = makeSlot(glows, cores); q.glow.setAttribute("data-kind", "popa"); q.core.setAttribute("data-kind", "popa"); popaSlots.push(q); }
+      for (var i = 0; i < MAX_LAT; i++) { var s = makeSlot(glows, cores, "lat-" + i); s.glow.setAttribute("data-kind", "lat"); s.core.setAttribute("data-kind", "lat"); latSlots.push(s); }
+      for (var j = 0; j < MAX_POPA; j++) { var q = makeSlot(glows, cores, "popa-" + j); q.glow.setAttribute("data-kind", "popa"); q.core.setAttribute("data-kind", "popa"); popaSlots.push(q); }
       Object.keys(BARCOS).forEach(function (k) { var im = new Image(); im.src = BARCOS[k].file; });
     }
 
@@ -967,32 +989,63 @@
     function latPairX(g, k, maxPairs) {
       var tr = transomOf(g);
       var span = g.x1 - tr.x;
-      var a = 0.07, b = 0.80;
+      // Primeiro par perto da popa (para o cone de 90° quase encontrar o da popa);
+      // último par mais à frente, para espaçar um pouco mais os LEDs.
+      var a = 0.07, b = 0.88;
       var u = maxPairs > 1 ? a + k * (b - a) / (maxPairs - 1) : a;
       return { x: tr.x + u * span, spacing: span * (b - a) / Math.max(1, maxPairs - 1) };
     }
-    // Popa: distribuição simétrica ao longo do espelho.
-    var POPA_FRAC = { 1: [0], 2: [-0.3, 0.3], 3: [-0.33, 0, 0.33], 4: [-0.36, -0.12, 0.12, 0.36] };
+    // Popa: distribuição simétrica e um pouco mais espaçada ao longo do espelho.
+    var POPA_FRAC = {
+      1: [0],
+      2: [-0.36, 0.36],
+      3: [-0.38, 0, 0.38],
+      4: [-0.40, -0.14, 0.14, 0.40],
+      5: [-0.42, -0.21, 0, 0.21, 0.42],
+      6: [-0.42, -0.25, -0.08, 0.08, 0.25, 0.42],
+      7: [-0.43, -0.29, -0.14, 0, 0.14, 0.29, 0.43],
+      8: [-0.44, -0.31, -0.19, -0.06, 0.06, 0.19, 0.31, 0.44]
+    };
 
-    function setBeam(s, cx, cy, rxA, ryA, cor, axis) {
-      // axis "y": facho abre para fora do costado (vertical na tela); axis "x": abre para trás da popa.
-      var halo = s.halo, ca = s.ca, cb = s.cb;
-      halo.setAttribute("rx", (axis === "y" ? rxA * 1.7 : rxA * 1.55).toFixed(1));
-      halo.setAttribute("ry", (axis === "y" ? ryA * 1.55 : ryA * 1.7).toFixed(1));
-      halo.setAttribute("cx", "0"); halo.setAttribute("cy", "0");
+    function hullNormal(g, x, sign) {
+      var dx = 3;
+      var y0 = sign < 0 ? edgeAt(g.top, g, x - dx) : edgeAt(g.bot, g, x - dx);
+      var y1 = sign < 0 ? edgeAt(g.top, g, x + dx) : edgeAt(g.bot, g, x + dx);
+      var nx = -(y1 - y0), ny = 2 * dx;
+      var len = Math.hypot(nx, ny) || 1;
+      nx /= len; ny /= len;
+      if (sign < 0 && ny > 0) { nx = -nx; ny = -ny; }
+      if (sign > 0 && ny < 0) { nx = -nx; ny = -ny; }
+      return { nx: nx, ny: ny, ang: Math.atan2(ny, nx) };
+    }
+    function piePath(cx, cy, r, a0, a1) {
+      var x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+      var x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+      return "M " + cx.toFixed(2) + " " + cy.toFixed(2) +
+        " L " + x0.toFixed(2) + " " + y0.toFixed(2) +
+        " A " + r.toFixed(2) + " " + r.toFixed(2) + " 0 0 1 " +
+        x1.toFixed(2) + " " + y1.toFixed(2) + " Z";
+    }
+    function setConeGrad(grad, cx, cy, r) {
+      grad.setAttribute("cx", cx.toFixed(2));
+      grad.setAttribute("cy", cy.toFixed(2));
+      grad.setAttribute("r", r.toFixed(2));
+      grad.setAttribute("fx", cx.toFixed(2));
+      grad.setAttribute("fy", cy.toFixed(2));
+    }
+    function setCone(s, cx, cy, r, ang, cor) {
+      // Leque de 90° (45° para cada lado da normal, saindo do casco).
+      var a0 = ang - Math.PI / 4, a1 = ang + Math.PI / 4;
+      setConeGrad(s.gradA, cx, cy, r);
+      setConeGrad(s.gradB, cx, cy, r);
       if (cor.dual) {
-        var off = (axis === "y" ? rxA : ryA) * 0.28;
-        ca.setAttribute("rx", (rxA * (axis === "y" ? 0.72 : 1)).toFixed(1)); ca.setAttribute("ry", (ryA * (axis === "y" ? 1 : 0.72)).toFixed(1));
-        cb.setAttribute("rx", (rxA * (axis === "y" ? 0.72 : 1)).toFixed(1)); cb.setAttribute("ry", (ryA * (axis === "y" ? 1 : 0.72)).toFixed(1));
-        ca.setAttribute("cx", axis === "y" ? (-off).toFixed(1) : "0"); ca.setAttribute("cy", axis === "y" ? "0" : (-off).toFixed(1));
-        cb.setAttribute("cx", axis === "y" ? off.toFixed(1) : "0"); cb.setAttribute("cy", axis === "y" ? "0" : off.toFixed(1));
-        cb.style.display = "";
+        s.ca.setAttribute("d", piePath(cx, cy, r, a0, ang));
+        s.cb.setAttribute("d", piePath(cx, cy, r, ang, a1));
+        s.cb.style.display = "";
       } else {
-        ca.setAttribute("rx", rxA.toFixed(1)); ca.setAttribute("ry", ryA.toFixed(1));
-        ca.setAttribute("cx", "0"); ca.setAttribute("cy", "0");
-        cb.style.display = "none";
+        s.ca.setAttribute("d", piePath(cx, cy, r, a0, a1));
+        s.cb.style.display = "none";
       }
-      s.glow.style.transform = "translate(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px)";
     }
 
     function renderBoat() {
@@ -1014,7 +1067,8 @@
       }
       var tr = transomOf(g);
       var maxPairs = lim.lat.max / 2;
-      var beamScale = g.L / 340; // barcos maiores, facho proporcional
+      var beamScale = g.L / 340;
+      var coneLen = 80 * cor.k * beamScale; // facho longo na água, 90°
       // Laterais: slot 2k = bombordo (topo da tela), 2k+1 = boreste (base), espelhados.
       for (var i = 0; i < MAX_LAT; i++) {
         var s = latSlots[i];
@@ -1024,38 +1078,35 @@
         var px = latPairX(g, kk, maxPairs);
         var sign = side === 0 ? -1 : 1;
         var ey = sign < 0 ? edgeAt(g.top, g, px.x) : edgeAt(g.bot, g, px.x);
-        var along = Math.max(26, Math.min(44, px.spacing * 1.15)) * cor.k * beamScale;   // ao longo do casco
-        var out = 46 * cor.k * beamScale;                                                    // para fora, na água
-        setBeam(s, px.x, ey + sign * out * 0.5, along, out, cor, "y");
+        var nr = hullNormal(g, px.x, sign);
+        setCone(s, px.x, ey, coneLen, nr.ang, cor);
         s.ring.setAttribute("rx", "7"); s.ring.setAttribute("ry", "2.6");
         s.core.style.transform = "translate(" + px.x.toFixed(1) + "px," + ey.toFixed(1) + "px)";
         s.glow.classList.toggle("is-on", on);
         s.core.classList.toggle("is-on", on);
       }
-      // Popa: LEDs no espelho, facho para trás.
-      var fr = POPA_FRAC[nPopa] || [];
+      // Popa: LEDs no espelho, facho de 90° para trás (quase encontra o 1º par lateral).
+      var fr = POPA_FRAC[nPopa] || POPA_FRAC[1];
+      var conePopa = 84 * cor.k * beamScale;
       for (var j = 0; j < MAX_POPA; j++) {
         var q = popaSlots[j];
         var onP = j < nPopa;
-        var f = onP ? fr[j] : 0;
+        var f = onP && fr[j] != null ? fr[j] : 0;
         var py = tr.cy + f * tr.w;
-        var len = 58 * cor.k * beamScale, wid = Math.max(18, tr.w * (nPopa > 2 ? 0.3 : 0.42)) * cor.k;
-        setBeam(q, tr.x - len * 0.55, py, len, wid, cor, "x");
+        setCone(q, tr.x, py, conePopa, Math.PI, cor); // normal para a esquerda (popa)
         q.ring.setAttribute("rx", "2.6"); q.ring.setAttribute("ry", "6");
         q.core.style.transform = "translate(" + (tr.x - 1).toFixed(1) + "px," + py.toFixed(1) + "px)";
         q.glow.classList.toggle("is-on", onP);
         q.core.classList.toggle("is-on", onP);
       }
+      // Sem wash/aura globais: os cones de 90° precisam ficar distintos, no padrão \ / \ / .
       var wmx = (g.x0 + g.x1) / 2, wsp = (g.x1 - g.x0) * 0.5;
-      var wo = (0.12 + 0.45 * Math.min(1, nLat / 16)).toFixed(2);
       [["wash-top", edgeAt(g.top, g, wmx) - 4], ["wash-bot", edgeAt(g.bot, g, wmx) + 4]].forEach(function (w) {
         var e = document.getElementById(w[0]);
         e.setAttribute("cx", wmx.toFixed(1)); e.setAttribute("cy", w[1].toFixed(1));
-        e.setAttribute("rx", wsp.toFixed(1)); e.setAttribute("ry", "30"); e.setAttribute("opacity", nLat ? wo : "0");
-        e.style.mixBlendMode = "screen";
+        e.setAttribute("rx", wsp.toFixed(1)); e.setAttribute("ry", "30"); e.setAttribute("opacity", "0");
       });
-      var aura = document.getElementById("boat-aura");
-      aura.setAttribute("opacity", (0.14 + 0.5 * Math.min(1, n / 16)).toFixed(2));
+      document.getElementById("boat-aura").setAttribute("opacity", "0");
       document.getElementById("boat-caption").innerHTML =
         "<strong>" + n + (n === 1 ? " LED" : " LEDs") + "</strong>: " + nPopa + " na popa e " + nLat + " nas laterais (" + (nLat / 2) + " de cada lado) · " + g.label +
         "<br>Ilustração. A posição final é definida na avaliação do seu barco.";
