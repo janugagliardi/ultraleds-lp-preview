@@ -236,6 +236,58 @@
     }
     .reco h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; color: var(--cyan); }
     .reco p { color: var(--slate); font-size: 13px; line-height: 1.5; }
+    .quote-summary {
+      background: rgba(10,29,55,0.82);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 2px 14px;
+      margin: 10px 0 8px;
+    }
+    .quote-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(0,212,255,0.12);
+    }
+    .quote-row:last-child { border-bottom: 0; }
+    .quote-row .q-label {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding-top: 2px;
+    }
+    .quote-row .q-value {
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: right;
+      line-height: 1.35;
+    }
+    .quote-row.is-model .q-value {
+      color: var(--cyan);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .quote-row .phrase { white-space: nowrap; }
+    .quote-note {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.4;
+      margin: 0 0 12px;
+    }
+    #cap4 .btn-wa {
+      text-align: center;
+      line-height: 1.25;
+      padding: 12px 16px;
+      height: auto;
+      min-height: 48px;
+      white-space: normal;
+    }
     .btn {
       display: flex; align-items: center; justify-content: center; gap: 8px;
       width: 100%; min-height: 48px; border-radius: 999px; border: 0;
@@ -627,13 +679,40 @@
         </div>
         <div class="content">
           <div id="panel-reco">
-            <p class="eyebrow">Sua indicação</p>
-            <h2>Sua indicação Ultraleds está pronta.</h2>
-            <div class="chips" id="chips"></div>
-            <div class="reco">
-              <h3 id="reco-model"></h3>
-              <p id="reco-text"></p>
+            <p class="eyebrow">Seu orçamento</p>
+            <h2>Seu orçamento está pronto.</h2>
+            <div class="quote-summary" id="quote-summary">
+              <div class="quote-row is-model">
+                <span class="q-label">Modelo</span>
+                <span class="q-value" id="quote-modelo"></span>
+              </div>
+              <div class="quote-row">
+                <span class="q-label">Quantidade</span>
+                <span class="q-value" id="quote-quantidade"></span>
+              </div>
+              <div class="quote-row">
+                <span class="q-label">Cor</span>
+                <span class="q-value" id="quote-cor"></span>
+              </div>
+              <div class="quote-row">
+                <span class="q-label">Voltagem</span>
+                <span class="q-value" id="quote-voltagem"></span>
+              </div>
+              <div class="quote-row">
+                <span class="q-label">Porte</span>
+                <span class="q-value" id="quote-porte"></span>
+              </div>
+              <div class="quote-row">
+                <span class="q-label">Prazo</span>
+                <span class="q-value" id="quote-prazo"></span>
+              </div>
             </div>
+            <p class="price-estimate" id="quote-price" hidden>
+              <!-- Slot futuro para estimativa "a partir de R$". Não exibir preço até o Januario definir. -->
+            </p>
+            <p class="quote-note">A equipe confirma os detalhes no atendimento.</p>
+            <a class="btn btn-wa" id="btn-wa" target="_blank" rel="noopener noreferrer">Receber meu orçamento com valor no WhatsApp</a>
+            <p class="support">Bronze naval, com 2 anos de garantia. Retorno no WhatsApp.</p>
             <div class="volt-opt" id="volt-opt">
               <p class="mini">Já sabe a voltagem do&nbsp;barco? (opcional)</p>
               <p class="sub2">A linha Ultraleds atende 12 V e 24 V. Se você não souber, a equipe confere com você no atendimento.</p>
@@ -643,8 +722,6 @@
                 <button class="volt-pill" type="button" data-volt="">Não sei</button>
               </div>
             </div>
-            <a class="btn btn-wa" id="btn-wa" target="_blank" rel="noopener noreferrer">Receber orçamento no WhatsApp</a>
-            <p class="support">Fale direto com a Ultraleds. Sem intermediário.</p>
             <p class="mini">Prefere que a gente chame você?</p>
                         <form id="form-retorno" novalidate>
               <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
@@ -1405,25 +1482,28 @@
       });
     }
 
+    function quotePhrase(s) {
+      return "<span class=\"phrase\">" + nbspPhrase(s) + "</span>";
+    }
+
     function renderReco() {
       var reco = recommend();
-      document.getElementById("reco-model").textContent = reco.modelo;
-      document.getElementById("reco-text").textContent = reco.texto +
-        (answers.quantidade_leds ? " Você montou " + answers.quantidade_leds + " LEDs (" + answers.leds_popa + " na popa e " + answers.leds_laterais + " nas laterais); a equipe confirma a quantidade final no atendimento." : "");
+      document.getElementById("quote-modelo").innerHTML = quotePhrase(reco.modelo || "-");
+      if (answers.quantidade_leds) {
+        document.getElementById("quote-quantidade").innerHTML =
+          quotePhrase((answers.leds_popa || 0) + " na popa") + " + " +
+          quotePhrase((answers.leds_laterais || 0) + " nas laterais") + " = " +
+          quotePhrase(totalLeds() + " LEDs");
+      } else {
+        document.getElementById("quote-quantidade").textContent = "-";
+      }
+      document.getElementById("quote-cor").innerHTML = quotePhrase(corResumo() || "-");
+      document.getElementById("quote-voltagem").innerHTML = quotePhrase(answers.voltagem || "A confirmar");
+      document.getElementById("quote-porte").innerHTML = quotePhrase(answers.porte || "-");
+      document.getElementById("quote-prazo").innerHTML = quotePhrase(answers.janela || "-");
       document.querySelectorAll(".volt-pill").forEach(function (p) {
         p.classList.toggle("is-on", p.getAttribute("data-volt") === answers.voltagem);
       });
-      var chips = [
-        "Perfil: " + (answers.perfil || "-"),
-        "Porte: " + (answers.porte || "-"),
-        "Cor: " + corResumo(),
-        "LEDs: " + (answers.quantidade_leds ? answers.leds_popa + " popa + " + answers.leds_laterais + " laterais" : "-"),
-        "Voltagem: " + (answers.voltagem || "a confirmar"),
-        "Prazo: " + (answers.janela || "-")
-      ];
-      document.getElementById("chips").innerHTML = chips.map(function (c) {
-        return "<span class=\"chip\">" + String(c).replace(/ /g, "&nbsp;") + "</span>";
-      }).join("");
       var href = waHref();
       document.getElementById("btn-wa").setAttribute("href", href);
       document.getElementById("btn-wa-ok").setAttribute("href", href);
