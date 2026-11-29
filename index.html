@@ -259,6 +259,7 @@
       letter-spacing: 0.04em;
       text-transform: uppercase;
       padding-top: 2px;
+      white-space: nowrap;
     }
     .quote-row .q-value {
       color: #fff;
@@ -682,7 +683,7 @@
         <div class="content">
           <div id="panel-reco">
             <p class="eyebrow">Seu orçamento</p>
-            <h2>Seu orçamento está pronto.</h2>
+            <h2>Seu pedido de orçamento está pronto.</h2>
             <div class="quote-summary" id="quote-summary">
               <div class="quote-row is-model">
                 <span class="q-label">Modelo</span>
@@ -701,20 +702,20 @@
                 <span class="q-value" id="quote-voltagem"></span>
               </div>
               <div class="quote-row">
-                <span class="q-label">Porte</span>
+                <span class="q-label">Porte do&nbsp;barco</span>
                 <span class="q-value" id="quote-porte"></span>
               </div>
               <div class="quote-row">
-                <span class="q-label">Prazo</span>
+                <span class="q-label">Prazo desejado</span>
                 <span class="q-value" id="quote-prazo"></span>
               </div>
             </div>
             <p class="price-estimate" id="quote-price" hidden>
               <!-- Slot futuro para estimativa "a partir de R$". Não exibir preço até o Januario definir. -->
             </p>
-            <p class="quote-note">A equipe confirma os detalhes no atendimento.</p>
-            <a class="btn btn-wa" id="btn-wa" target="_blank" rel="noopener noreferrer">Receber meu orçamento com valor no WhatsApp</a>
-            <p class="support">Bronze naval, com 2 anos de garantia. Retorno no WhatsApp.</p>
+            <p class="quote-note">A equipe confere cada item com você no WhatsApp antes da proposta.</p>
+            <a class="btn btn-wa" id="btn-wa" target="_blank" rel="noopener noreferrer">Receber meu orçamento no WhatsApp</a>
+            <p class="support">Bronze naval e 2 anos de garantia. Resposta pelo WhatsApp.</p>
             <div class="volt-opt" id="volt-opt">
               <p class="mini">Já sabe a voltagem do&nbsp;barco? (opcional)</p>
               <p class="sub2">A linha Ultraleds atende 12 V e 24 V. Se você não souber, a equipe confere com você no atendimento.</p>
