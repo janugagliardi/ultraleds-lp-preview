@@ -349,6 +349,34 @@
     @media (max-width: 374px) {
       #ask-cor .opt { font-size: 11px; padding: 7px 6px; gap: 6px; }
     }
+    .dual-modo { margin: 8px 0 2px; }
+    .dual-modo[hidden] { display: none !important; }
+    .dual-modo-label {
+      font-size: 12px; font-weight: 500; margin-bottom: 6px;
+      text-align: center; white-space: nowrap; color: var(--slate);
+    }
+    .dual-switch {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px; overflow: hidden;
+      background: rgba(10,29,55,0.72);
+    }
+    .dual-switch [role="radio"] {
+      appearance: none; border: 0; background: transparent;
+      color: var(--white); font: inherit; font-size: 12px; font-weight: 500;
+      padding: 8px 4px; min-height: 40px; cursor: pointer;
+      white-space: nowrap; text-align: center;
+    }
+    .dual-switch [role="radio"] + [role="radio"] {
+      border-left: 1px solid rgba(255,255,255,0.12);
+    }
+    .dual-switch [role="radio"][aria-checked="true"] {
+      background: rgba(0,212,255,0.16);
+      box-shadow: inset 0 0 0 1px var(--cyan);
+    }
+    @media (max-width: 374px) {
+      .dual-switch [role="radio"] { font-size: 11px; padding: 7px 2px; }
+    }
     .led-ref {
       text-align: center; font-size: 12px; font-weight: 500;
       color: var(--slate); margin: 2px 0 8px; line-height: 1.45;
@@ -526,6 +554,14 @@
                 <button class="opt" type="button" data-field="cor" data-value="Ocean Blue" title="Ocean Blue (tom de mar aberto)"><span class="color-dot color-dot-ocean" aria-hidden="true"></span><span class="opt-label">Ocean&nbsp;Blue</span></button>
                 <button class="opt" type="button" data-field="cor" data-value="Dual Color" title="Dual Color (azul e branco na mesma peça)"><svg class="color-dot color-dot-dual" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="9" fill="#FFFFFF"/><path d="M9 0A9 9 0 0 0 9 18Z" fill="#1652F0"/></svg><span class="opt-label">Dual&nbsp;Color</span></button>
               </div>
+              <div class="dual-modo" id="dual-modo" hidden>
+                <p class="dual-modo-label" id="dual-modo-lbl">Modo Dual&nbsp;Color</p>
+                <div class="dual-switch" role="radiogroup" aria-labelledby="dual-modo-lbl">
+                  <button type="button" role="radio" aria-checked="false" data-dual-modo="branco">Branco</button>
+                  <button type="button" role="radio" aria-checked="true" data-dual-modo="juntos">Juntos</button>
+                  <button type="button" role="radio" aria-checked="false" data-dual-modo="azul">Azul</button>
+                </div>
+              </div>
             </div>
             <p>Quantos LEDs você quer?</p>
             <div class="led-counters">
@@ -686,6 +722,7 @@
       perfil: "",
       porte: "",
       cor: "",
+      dual_modo: "juntos",   // só vale na Dual Color: branco | juntos | azul (juntos é o padrão, no meio)
       voltagem: "",          // opcional: preenchida só no passo final (12 V, 24 V) ou vazia
       quantidade_leds: null, // total = leds_popa + leds_laterais (capítulo 2, com a cor)
       leds_popa: null,
@@ -818,7 +855,7 @@
       }
       msg += " Perfil: " + (answers.perfil || "-") +
         ". Porte: " + (answers.porte || "-") +
-        ". Cor: " + (answers.cor || "-") +
+        ". Cor: " + corResumo() +
         ". LEDs: " + (answers.quantidade_leds ? ledsResumo() : "-") +
         ". Voltagem: " + (answers.voltagem || "a confirmar no atendimento") +
         ". Previsão de instalação: " + (answers.janela || "-") +
@@ -857,7 +894,7 @@
           quantidade_leds: answers.quantidade_leds,
           leds_popa: answers.leds_popa,
           leds_laterais: answers.leds_laterais,
-          cor_desejada: answers.cor,
+          cor_desejada: corResumo() === "-" ? answers.cor : corResumo(),
           janela_docagem: answers.janela,
           modelo_recomendado: reco.modelo,
           requer_conversor_dcdc_12_24v: reco.dcdc,
@@ -925,7 +962,7 @@
       "Azul Royal":  { a: "#2f6bff", b: "#2f6bff", dual: false, k: 1 },
       "Branco Frio": { a: "#dcefff", b: "#dcefff", dual: false, k: 0.8 },
       "Ocean Blue":  { a: "#00c8f0", b: "#00c8f0", dual: false, k: 0.95 },
-      "Dual Color":  { a: "#8ec0ff", b: "#8ec0ff", dual: false, k: 1 } // azul claro (mistura branco+azul); a bolinha do seletor segue meio a meio
+      "Dual Color":  { a: "#8ec0ff", b: "#8ec0ff", dual: false, k: 1 } // modo Juntos (azul claro); Branco e Azul usam as cores do Branco Frio e do Azul Royal. Bolinha do seletor segue meio a meio
     };
     // Faixas por tamanho do barco (ESTIMATIVA, a validar com a equipe técnica).
     // Popa: de 1 em 1. Laterais: sempre par (1 de cada lado), primeiro par perto da popa, avançando para a proa.
@@ -1099,6 +1136,25 @@
       }
     }
 
+    function corResumo() {
+      if (!answers.cor) return "-";
+      if (answers.cor === "Dual Color") {
+        var modo = answers.dual_modo || "juntos";
+        return "Dual Color (modo: " + modo + ")";
+      }
+      return answers.cor;
+    }
+
+    function corAtiva() {
+      if (answers.cor === "Dual Color") {
+        var modo = answers.dual_modo || "juntos";
+        if (modo === "branco") return COR_LED["Branco Frio"];
+        if (modo === "azul") return COR_LED["Azul Royal"];
+        return COR_LED["Dual Color"]; // juntos: #8ec0ff
+      }
+      return COR_LED[answers.cor] || COR_LED["Azul Royal"];
+    }
+
     function renderBoat() {
       var key = boatKey();
       var g = BARCOS[key];
@@ -1107,7 +1163,7 @@
       var nPopa = answers.leds_popa == null ? lim.popa.def : answers.leds_popa;
       var nLat = answers.leds_laterais == null ? lim.lat.def : answers.leds_laterais;
       var n = nPopa + nLat;
-      var cor = COR_LED[answers.cor] || COR_LED["Azul Royal"];
+      var cor = corAtiva();
       var svg = document.getElementById("boat-svg");
       svg.style.setProperty("--led-a", cor.a);
       svg.style.setProperty("--led-b", cor.b);
@@ -1223,9 +1279,25 @@
 
     function syncColorUi() {
       if (!answers.cor) answers.cor = "Azul Royal";
+      if (!answers.dual_modo) answers.dual_modo = "juntos";
       document.querySelectorAll('#ask-cor .opt[data-field="cor"]').forEach(function (el) {
         el.classList.toggle("is-on", el.getAttribute("data-value") === answers.cor);
       });
+      var wrap = document.getElementById("dual-modo");
+      var isDual = answers.cor === "Dual Color";
+      if (wrap) wrap.hidden = !isDual;
+      document.querySelectorAll("#dual-modo [data-dual-modo]").forEach(function (el) {
+        var on = isDual && el.getAttribute("data-dual-modo") === answers.dual_modo;
+        el.setAttribute("aria-checked", on ? "true" : "false");
+        el.tabIndex = on || (!isDual && el.getAttribute("data-dual-modo") === "juntos") ? 0 : -1;
+      });
+    }
+
+    function setDualModo(modo) {
+      if (modo !== "branco" && modo !== "juntos" && modo !== "azul") modo = "juntos";
+      answers.dual_modo = modo;
+      syncColorUi();
+      renderBoat();
     }
 
     function setLeds(popa, lat) {
@@ -1344,7 +1416,7 @@
       var chips = [
         "Perfil: " + (answers.perfil || "-"),
         "Porte: " + (answers.porte || "-"),
-        "Cor: " + (answers.cor || "-"),
+        "Cor: " + corResumo(),
         "LEDs: " + (answers.quantidade_leds ? answers.leds_popa + " popa + " + answers.leds_laterais + " laterais" : "-"),
         "Voltagem: " + (answers.voltagem || "a confirmar"),
         "Prazo: " + (answers.janela || "-")
@@ -1378,6 +1450,8 @@
       }
       if (field === "porte") showChapter(2, "option");
       if (field === "cor") {
+        if (value === "Dual Color" && !answers.dual_modo) answers.dual_modo = "juntos";
+        syncColorUi();
         renderBoat();
         return;
       }
@@ -1400,6 +1474,40 @@
       btn.addEventListener("click", function () { onOption(btn); });
     });
 
+    (function initDualModo() {
+      var order = ["branco", "juntos", "azul"];
+      document.querySelectorAll("#dual-modo [data-dual-modo]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setDualModo(btn.getAttribute("data-dual-modo"));
+          btn.focus();
+        });
+        btn.addEventListener("keydown", function (e) {
+          var i = order.indexOf(answers.dual_modo || "juntos");
+          if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+            e.preventDefault();
+            setDualModo(order[Math.min(order.length - 1, i + 1)]);
+            var next = document.querySelector('#dual-modo [data-dual-modo="' + answers.dual_modo + '"]');
+            if (next) next.focus();
+          } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+            e.preventDefault();
+            setDualModo(order[Math.max(0, i - 1)]);
+            var prev = document.querySelector('#dual-modo [data-dual-modo="' + answers.dual_modo + '"]');
+            if (prev) prev.focus();
+          } else if (e.key === "Home") {
+            e.preventDefault();
+            setDualModo(order[0]);
+            var first = document.querySelector('#dual-modo [data-dual-modo="branco"]');
+            if (first) first.focus();
+          } else if (e.key === "End") {
+            e.preventDefault();
+            setDualModo(order[order.length - 1]);
+            var last = document.querySelector('#dual-modo [data-dual-modo="azul"]');
+            if (last) last.focus();
+          }
+        });
+      });
+    })();
+
     function onWaClick(ev) {
       var includeContact = ev.currentTarget.id === "btn-wa-ok" || ev.currentTarget.id === "btn-wa-fallback";
       ev.currentTarget.setAttribute("href", waHref(includeContact));
@@ -1409,7 +1517,7 @@
         modelo_recomendado: recommend().modelo,
         perfil: answers.perfil,
         porte_embarcacao: answers.porte,
-        cor_desejada: answers.cor,
+        cor_desejada: corResumo() === "-" ? answers.cor : corResumo(),
         quantidade_leds: answers.quantidade_leds,
         leds_popa: answers.leds_popa,
         leds_laterais: answers.leds_laterais,
