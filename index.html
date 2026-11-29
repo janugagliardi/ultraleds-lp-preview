@@ -181,13 +181,20 @@
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
-    .opt .color-dot-royal { background: #1652F0; }
-    .opt .color-dot-branco {
-      background: #F0F8FF;
-      border-color: #B8DCFF;
-      box-shadow: 0 0 8px rgba(184, 220, 255, 0.55);
+    .opt .color-dot-royal {
+      background: #2F6BFF;
+      box-shadow: 0 0 10px rgba(61, 123, 255, 0.9);
     }
-    .opt .color-dot-ocean { background: #00B4D8; }
+    .opt .color-dot-branco {
+      background: #F7FCFF;
+      border-color: #7EC8FF;
+      box-shadow: 0 0 12px 2px rgba(150, 220, 255, 0.95);
+    }
+    .opt .color-dot-ocean {
+      background: #0ABAB5;
+      border-color: #2EE6D6;
+      box-shadow: 0 0 12px 2px rgba(46, 230, 214, 0.95);
+    }
     .opt svg.color-dot-dual {
       display: block;
       background: none;
@@ -449,16 +456,16 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       margin: 0; overflow: hidden;
     }
-    .boat-svg { width: 100%; max-height: 100%; height: auto; overflow: visible; display: block; }
+    .boat-svg { width: 100%; max-height: 100%; height: auto; overflow: visible; display: block; isolation: isolate; }
     .boat-svg .led-glow, .boat-svg .led-core {
       opacity: 0; transition: opacity 0.3s ease, transform 0.45s cubic-bezier(.2,.8,.2,1);
-      will-change: transform, opacity;
     }
-    .boat-svg .led-glow { mix-blend-mode: screen; }
+    /* plus-lighter = luz aditiva; screen no celular lavava as cores (branco e ocean viravam cinza). */
+    .boat-svg .led-glow { mix-blend-mode: plus-lighter; }
     .boat-svg .led-glow.is-on { opacity: 1; }
-    .boat-svg .led-core { mix-blend-mode: screen; }
+    .boat-svg .led-core { mix-blend-mode: plus-lighter; }
     .boat-svg .led-core.is-on { opacity: 1; }
-    .boat-aura { transition: opacity 0.4s ease; mix-blend-mode: screen; }
+    .boat-aura { transition: opacity 0.4s ease; mix-blend-mode: plus-lighter; }
     .boat-caption { flex: 0 0 auto; margin: 2px 0 8px; text-align: center; font-size: 11px; color: var(--muted); line-height: 1.4; padding: 0 12px; }
     .boat-caption strong { color: var(--slate); font-weight: 600; }
     .led-counter { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 2px 0 8px; }
@@ -588,9 +595,9 @@
           <div class="boat-slot">
             <svg class="boat-svg" id="boat-svg" viewBox="0 0 400 200" role="img" aria-label="Barco visto de cima com os LEDs acesos nas laterais" preserveAspectRatio="xMidYMid meet">
               <defs>
-                <radialGradient id="led-grad-a"><stop offset="0" style="stop-color:var(--led-a);stop-opacity:0.95"/><stop offset="0.22" style="stop-color:var(--led-a);stop-opacity:0.68"/><stop offset="0.48" style="stop-color:var(--led-a);stop-opacity:0.32"/><stop offset="0.74" style="stop-color:var(--led-a);stop-opacity:0.1"/><stop offset="1" style="stop-color:var(--led-a);stop-opacity:0"/></radialGradient>
+                <radialGradient id="led-grad-a"><stop offset="0" style="stop-color:var(--led-a);stop-opacity:1"/><stop offset="0.18" style="stop-color:var(--led-a);stop-opacity:0.85"/><stop offset="0.42" style="stop-color:var(--led-a);stop-opacity:0.48"/><stop offset="0.7" style="stop-color:var(--led-a);stop-opacity:0.16"/><stop offset="1" style="stop-color:var(--led-a);stop-opacity:0"/></radialGradient>
                 <radialGradient id="led-halo-a"><stop offset="0" style="stop-color:var(--led-a);stop-opacity:0.42"/><stop offset="0.4" style="stop-color:var(--led-a);stop-opacity:0.18"/><stop offset="0.75" style="stop-color:var(--led-a);stop-opacity:0.05"/><stop offset="1" style="stop-color:var(--led-a);stop-opacity:0"/></radialGradient>
-                <radialGradient id="led-grad-b"><stop offset="0" style="stop-color:var(--led-b);stop-opacity:0.95"/><stop offset="0.22" style="stop-color:var(--led-b);stop-opacity:0.68"/><stop offset="0.48" style="stop-color:var(--led-b);stop-opacity:0.32"/><stop offset="0.74" style="stop-color:var(--led-b);stop-opacity:0.1"/><stop offset="1" style="stop-color:var(--led-b);stop-opacity:0"/></radialGradient>
+                <radialGradient id="led-grad-b"><stop offset="0" style="stop-color:var(--led-b);stop-opacity:1"/><stop offset="0.18" style="stop-color:var(--led-b);stop-opacity:0.85"/><stop offset="0.42" style="stop-color:var(--led-b);stop-opacity:0.48"/><stop offset="0.7" style="stop-color:var(--led-b);stop-opacity:0.16"/><stop offset="1" style="stop-color:var(--led-b);stop-opacity:0"/></radialGradient>
                 <radialGradient id="led-core-grad"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="0.3" style="stop-color:var(--led-a);stop-opacity:0.95"/><stop offset="1" style="stop-color:var(--led-a);stop-opacity:0"/></radialGradient>
                 <radialGradient id="boat-aura-grad" cx="0.5" cy="0.5" r="0.5"><stop offset="0" style="stop-color:var(--led-a);stop-opacity:0.55"/><stop offset="1" style="stop-color:var(--led-a);stop-opacity:0"/></radialGradient>
                 <filter id="cone-soft" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur in="SourceGraphic" stdDeviation="0.9"/></filter>
@@ -1042,10 +1049,10 @@
 
     // ---- Contador de LEDs + barco visto de cima ----
     var COR_LED = {
-      "Azul Royal":  { a: "#2f6bff", b: "#2f6bff", dual: false, k: 1 },
-      "Branco Frio": { a: "#dcefff", b: "#dcefff", dual: false, k: 0.8 },
-      "Ocean Blue":  { a: "#00c8f0", b: "#00c8f0", dual: false, k: 0.95 },
-      "Dual Color":  { a: "#8ec0ff", b: "#8ec0ff", dual: false, k: 1 } // modo Juntos (azul claro); Branco e Azul usam as cores do Branco Frio e do Azul Royal. Bolinha do seletor segue meio a meio
+      "Azul Royal":  { a: "#3D7BFF", b: "#3D7BFF", dual: false, k: 1 },
+      "Branco Frio": { a: "#C8ECFF", b: "#C8ECFF", dual: false, k: 1.1 },
+      "Ocean Blue":  { a: "#2EE6D6", b: "#2EE6D6", dual: false, k: 1.05 }, // Tiffany aceso (#0ABAB5 no seletor)
+      "Dual Color":  { a: "#4EC8FF", b: "#4EC8FF", dual: false, k: 1 } // modo Juntos (azul claro vivo); Branco e Azul usam as cores do Branco Frio e do Azul Royal. Bolinha do seletor segue meio a meio
     };
     // Faixas por tamanho do barco (ESTIMATIVA, a validar com a equipe técnica).
     // Popa: de 1 em 1. Laterais: sempre par (1 de cada lado), primeiro par perto da popa, avançando para a proa.
@@ -1114,8 +1121,8 @@
         s.setAttribute("style", "stop-color:var(" + colorVar + ");stop-opacity:" + op);
         grad.appendChild(s);
       }
-      // degradê suave e longo na água
-      stop(0, 0.92); stop(0.16, 0.62); stop(0.38, 0.32); stop(0.64, 0.12); stop(0.86, 0.04); stop(1, 0);
+      // degradê mais opaco no centro, para o facho não lavar no celular
+      stop(0, 1); stop(0.14, 0.85); stop(0.34, 0.55); stop(0.58, 0.26); stop(0.8, 0.08); stop(1, 0);
     }
     function makeConeGradient(id, colorVar) {
       var defs = document.getElementById("boat-svg").querySelector("defs");
@@ -1233,7 +1240,7 @@
         var modo = answers.dual_modo || "juntos";
         if (modo === "branco") return COR_LED["Branco Frio"];
         if (modo === "azul") return COR_LED["Azul Royal"];
-        return COR_LED["Dual Color"]; // juntos: #8ec0ff
+        return COR_LED["Dual Color"]; // juntos: azul claro vivo
       }
       return COR_LED[answers.cor] || COR_LED["Azul Royal"];
     }
