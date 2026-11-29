@@ -493,7 +493,12 @@
   </div>
 
   <script>
+    // Linha de atendimento (decisão do Januario em 28/11/2026: usar a linha final 7319, compartilhada).
+    // Vazio = os botões de WhatsApp somem e o formulário vira o único caminho (vai ao Worker e ao CRM).
     const WHATSAPP_NUMBER = "5511914637319";
+    // Código de origem da Ultraleds na linha compartilhada. Vai no fim da mensagem pré-preenchida
+    // e na nota do card. A equipe e o Data Crazy usam o código para separar o lead da Ultraleds.
+    const ORIGEM_CODIGO = "ULD-LP";
     const LGPD_VERSAO = "v1-2026-11-27";
     const UTM_KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid","gclid"];
     const CHAPTERS = [
@@ -643,10 +648,16 @@
       if (utms.utm_source || utms.utm_medium || utms.utm_campaign || utms.utm_content || utms.utm_term || utms.fbclid || utms.gclid) {
         msg += " [ref: " + (utms.utm_source || "") + "-" + (utms.utm_content || "") + "]";
       }
+      msg += " Código do pedido: " + ORIGEM_CODIGO + ".";
       return msg;
     }
 
+    function waEnabled() {
+      return /^\d{12,13}$/.test(WHATSAPP_NUMBER);
+    }
+
     function waHref(includeContact) {
+      if (!waEnabled()) return "#form-retorno";
       return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waMessage(includeContact));
     }
 
@@ -667,6 +678,7 @@
           nome: answers.nome,
           whatsapp: answers.whatsapp,
           cidade_uf: answers.cidade_uf,
+          origem_codigo: ORIGEM_CODIGO,
           lgpd_aceito: true,
           lgpd_timestamp: new Date().toISOString(),
           lgpd_versao: LGPD_VERSAO,
@@ -827,6 +839,12 @@
         janela_docagem: answers.janela
       });
     }
+    if (!waEnabled()) {
+      ["btn-wa", "btn-wa-ok", "btn-wa-fallback"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) { el.classList.add("hidden"); el.setAttribute("aria-hidden", "true"); }
+      });
+    }
     document.getElementById("btn-wa").addEventListener("click", onWaClick);
     document.getElementById("btn-wa-ok").addEventListener("click", onWaClick);
     document.getElementById("btn-wa-fallback").addEventListener("click", onWaClick);
@@ -842,6 +860,7 @@
     var FORM_ERRO_PADRAO = "Preencha todos os campos obrigatórios e aceite a Política de Privacidade.";
     var FORM_ERRO_WHATSAPP = "Informe um WhatsApp completo, com DDD e número.";
     var FORM_ERRO_CRM = "Não conseguimos registrar agora. Clique em Receber orçamento no WhatsApp abaixo para falar direto com a equipe.";
+    var FORM_ERRO_CRM_SEM_WA = "Não conseguimos registrar agora. Tente de novo em alguns minutos.";
 
     function phoneDigits(value) {
       var d = String(value || "").replace(/\D/g, "");
@@ -899,7 +918,12 @@
             .then(function (res) {
               window.clearTimeout(timer);
               pushEvent("stories_lead_crm", { crm_status: String(res.status) });
-              resolve({ ok: !!res.ok, status: res.status });
+              // Fix 28/11/2026: lê os campos recusados pelo Worker (400) para mostrar o erro certo.
+              res.json().then(function (data) {
+                resolve({ ok: !!res.ok, status: res.status, fields: (data && data.fields) || [] });
+              }).catch(function () {
+                resolve({ ok: !!res.ok, status: res.status, fields: [] });
+              });
             })
             .catch(function () {
               window.clearTimeout(timer);
@@ -950,7 +974,9 @@
         showFormError(FORM_ERRO_PADRAO);
         return;
       }
-      if (phoneDigits(wa).length < 10) {
+      var waDigits = phoneDigits(wa);
+      // Fix 28/11/2026: mesma regra do Worker (celular com 11 dígitos começa com 9 depois do DDD).
+      if (waDigits.length < 10 || (waDigits.length === 11 && waDigits.charAt(2) !== "9")) {
         showFormError(FORM_ERRO_WHATSAPP);
         return;
       }
@@ -973,6 +999,14 @@
         }
         btnRetorno.disabled = false;
         btnRetorno.textContent = "Pedir retorno no WhatsApp";
+        if (result.status === 400 && result.fields && result.fields.indexOf("whatsapp") !== -1) {
+          showFormError(FORM_ERRO_WHATSAPP);
+          return;
+        }
+        if (!waEnabled()) {
+          showFormError(FORM_ERRO_CRM_SEM_WA);
+          return;
+        }
         showFormError(FORM_ERRO_CRM);
         btnWaFallback.classList.remove("hidden");
         btnWaFallback.classList.add("is-highlight");
