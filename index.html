@@ -490,6 +490,9 @@
     .ask .led-total strong { color: var(--cyan); }
     .ask .led-hint { text-align: center; font-size: 12px; font-weight: 400; color: var(--slate); margin-bottom: 10px; line-height: 1.45; }
     .ask .led-hint button { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: var(--cyan); text-decoration: underline; cursor: pointer; }
+    #cap3 .copy .sub, #cap3 .copy .note { margin-bottom: 8px; }
+    #cap3 .ask { padding-top: 10px; }
+    #cap3 .volt-opt { margin: 0 0 12px; }
     .volt-opt { margin: 4px 0 12px; }
     .volt-opt .mini { margin: 0 0 4px; }
     .volt-opt .sub2 { font-size: 11px; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
@@ -664,6 +667,15 @@
             <p class="note">A instalação é feita com o barco fora da água, na docagem, por profissional capacitado.</p>
           </div>
           <div class="ask">
+            <div class="volt-opt" id="volt-opt">
+              <p class="mini">Já sabe a voltagem do&nbsp;barco? (opcional)</p>
+              <p class="sub2">A linha Ultraleds atende 12 V e 24 V. Se você não souber, a equipe confere com você no atendimento.</p>
+              <div class="volt-pills" role="group" aria-label="Voltagem do barco (opcional)">
+                <button class="volt-pill" type="button" data-volt="12 V">12&nbsp;V</button>
+                <button class="volt-pill" type="button" data-volt="24 V">24&nbsp;V</button>
+                <button class="volt-pill" type="button" data-volt="">Não sei</button>
+              </div>
+            </div>
             <p>Quando você pretende instalar?</p>
             <div class="opts">
               <button class="opt" type="button" data-field="janela" data-value="Já fora da água / este mês">Já fora da água / este&nbsp;mês</button>
@@ -716,15 +728,6 @@
             <p class="quote-note">A equipe confere cada item com você no WhatsApp antes da proposta.</p>
             <a class="btn btn-wa" id="btn-wa" target="_blank" rel="noopener noreferrer">Receber meu orçamento no WhatsApp</a>
             <p class="support">Bronze naval e 2 anos de garantia. Resposta pelo WhatsApp.</p>
-            <div class="volt-opt" id="volt-opt">
-              <p class="mini">Já sabe a voltagem do&nbsp;barco? (opcional)</p>
-              <p class="sub2">A linha Ultraleds atende 12 V e 24 V. Se você não souber, a equipe confere com você no atendimento.</p>
-              <div class="volt-pills" role="group" aria-label="Voltagem do barco (opcional)">
-                <button class="volt-pill" type="button" data-volt="12 V">12&nbsp;V</button>
-                <button class="volt-pill" type="button" data-volt="24 V">24&nbsp;V</button>
-                <button class="volt-pill" type="button" data-volt="">Não sei</button>
-              </div>
-            </div>
             <p class="mini">Prefere que a gente chame você?</p>
                         <form id="form-retorno" novalidate>
               <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
@@ -1435,7 +1438,7 @@
         pill.addEventListener("click", function () {
           answers.voltagem = pill.getAttribute("data-volt");
           pushEvent("stories_qual_answer", {
-            chapter_index: 4, chapter_name: "recomendacao", question: "voltagem",
+            chapter_index: 3, chapter_name: "docagem", question: "voltagem",
             answer: answers.voltagem || "nao_sei"
           });
           renderReco();
@@ -1475,6 +1478,7 @@
         syncColorUi();
         setupCounter();
       }
+      if (chapter === 3) syncVoltPills();
       if (chapter === 4) renderReco();
       syncChapterVideos();
       pushEvent("stories_chapter_view", {
@@ -1487,6 +1491,12 @@
 
     function quotePhrase(s) {
       return "<span class=\"phrase\">" + nbspPhrase(s) + "</span>";
+    }
+
+    function syncVoltPills() {
+      document.querySelectorAll(".volt-pill").forEach(function (p) {
+        p.classList.toggle("is-on", p.getAttribute("data-volt") === answers.voltagem);
+      });
     }
 
     function renderReco() {
@@ -1505,9 +1515,7 @@
       document.getElementById("quote-voltagem").innerHTML = quotePhrase(answers.voltagem || "A confirmar");
       document.getElementById("quote-porte").innerHTML = quotePhrase(answers.porte || "-");
       document.getElementById("quote-prazo").innerHTML = quotePhrase(answers.janela || "-");
-      document.querySelectorAll(".volt-pill").forEach(function (p) {
-        p.classList.toggle("is-on", p.getAttribute("data-volt") === answers.voltagem);
-      });
+      syncVoltPills();
       var href = waHref();
       document.getElementById("btn-wa").setAttribute("href", href);
       document.getElementById("btn-wa-ok").setAttribute("href", href);
