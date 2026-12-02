@@ -620,6 +620,21 @@
       .boat-svg .led-glow, .boat-svg .led-core, .boat-aura { transition: none; }
     }
 
+    /* Prévia 02/12: quantidade de LEDs logo abaixo do barco, compacta, para ver o barco mudar a cada toque */
+    .led-rapido { flex: 0 0 auto; margin: 2px 0 4px; }
+    .led-rapido-q { font-size: 12px; font-weight: 500; text-align: center; margin: 0 0 4px; color: var(--slate); }
+    .led-rapido .led-counters { gap: 8px; margin: 0; }
+    .led-rapido .led-group { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; border-radius: 12px; }
+    .led-rapido .led-group-label { margin: 0 !important; font-size: 10px !important; letter-spacing: 0.08em; }
+    .led-rapido .led-group-sub { display: none; }
+    .led-rapido .led-group .led-counter { gap: 4px; }
+    .led-rapido .led-group .led-step { width: 32px; height: 32px; font-size: 18px; }
+    .led-rapido .led-num { width: 34px; height: 32px; font-size: 17px; border-radius: 9px; }
+    @media (max-width: 374px) {
+      .led-rapido .led-group .led-step { width: 28px; height: 28px; font-size: 16px; }
+      .led-rapido .led-num { width: 30px; height: 28px; font-size: 15px; }
+    }
+
     /* ---- Prévia 02/12/2026: página inteira no tablet e no computador (no celular nada muda) ---- */
     @media (min-width: 721px) {
       .stage { padding: 0; }
@@ -691,6 +706,9 @@
       #cap2 .boat-slot { min-height: 0; height: min(44vh, 420px); margin: 12px 0 4px; }
       #cap2 .boat-svg { height: 100%; width: auto; max-width: 100%; }
       #cap2 .boat-caption { font-size: 14px; }
+      #cap2 .led-rapido { max-width: 560px; justify-self: center; width: 100%; }
+      #cap2 .led-rapido-q { font-size: 14px; }
+      .led-rapido .led-group-label { font-size: 12px !important; }
       #cap2 .content > #ask-config {
         grid-row: 1 / span 6;
         max-height: calc(100dvh - 150px); overflow: auto;
@@ -811,6 +829,29 @@
               <g id="led-cores"></g>
             </svg>
           </div>
+          <div class="led-rapido" id="led-rapido">
+            <p class="led-rapido-q">Quantos LEDs você quer?</p>
+            <div class="led-counters">
+              <div class="led-group" role="group" aria-labelledby="lbl-popa">
+                <p class="led-group-label" id="lbl-popa">Popa</p>
+                <div class="led-counter">
+                  <button class="led-step" type="button" id="led-popa-minus" aria-label="Diminuir um LED na popa">&minus;</button>
+                  <output class="led-num" id="led-popa-qty" aria-live="polite">2</output>
+                  <button class="led-step" type="button" id="led-popa-plus" aria-label="Aumentar um LED na popa">+</button>
+                </div>
+                <p class="led-group-sub">de&nbsp;1 em&nbsp;1</p>
+              </div>
+              <div class="led-group" role="group" aria-labelledby="lbl-lat">
+                <p class="led-group-label" id="lbl-lat">Laterais</p>
+                <div class="led-counter">
+                  <button class="led-step" type="button" id="led-lat-minus" aria-label="Tirar um par de LEDs das laterais">&minus;</button>
+                  <output class="led-num" id="led-lat-qty" aria-live="polite">6</output>
+                  <button class="led-step" type="button" id="led-lat-plus" aria-label="Pôr mais um par de LEDs nas laterais">+</button>
+                </div>
+                <p class="led-group-sub">1 de cada&nbsp;lado</p>
+              </div>
+            </div>
+          </div>
           <p class="boat-caption" id="boat-caption" aria-live="polite"></p>
           <div class="ask" id="ask-config">
             <div class="ask-modelo" id="ask-modelo">
@@ -849,27 +890,6 @@
                   <button type="button" role="radio" aria-checked="true" data-dual-modo="juntos">Ambos</button>
                   <button type="button" role="radio" aria-checked="false" data-dual-modo="azul">Azul</button>
                 </div>
-              </div>
-            </div>
-            <p>Quantos LEDs você quer?</p>
-            <div class="led-counters">
-              <div class="led-group" role="group" aria-labelledby="lbl-popa">
-                <p class="led-group-label" id="lbl-popa">Popa</p>
-                <div class="led-counter">
-                  <button class="led-step" type="button" id="led-popa-minus" aria-label="Diminuir um LED na popa">&minus;</button>
-                  <output class="led-num" id="led-popa-qty" aria-live="polite">2</output>
-                  <button class="led-step" type="button" id="led-popa-plus" aria-label="Aumentar um LED na popa">+</button>
-                </div>
-                <p class="led-group-sub">de&nbsp;1 em&nbsp;1</p>
-              </div>
-              <div class="led-group" role="group" aria-labelledby="lbl-lat">
-                <p class="led-group-label" id="lbl-lat">Laterais</p>
-                <div class="led-counter">
-                  <button class="led-step" type="button" id="led-lat-minus" aria-label="Tirar um par de LEDs das laterais">&minus;</button>
-                  <output class="led-num" id="led-lat-qty" aria-live="polite">6</output>
-                  <button class="led-step" type="button" id="led-lat-plus" aria-label="Pôr mais um par de LEDs nas laterais">+</button>
-                </div>
-                <p class="led-group-sub">1 de cada&nbsp;lado</p>
               </div>
             </div>
             <p class="led-total" id="led-total" aria-live="polite"></p>
