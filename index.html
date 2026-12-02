@@ -392,6 +392,50 @@
       color: var(--slate); font-size: 13px; line-height: 1.55; margin-bottom: 8px;
     }
 
+    /* ---- Prévia 01/12/2026: material real do grupo GROK + CLAUDE ---- */
+    #cap2 .bg-v2 { opacity: 0.8; }
+    .ver-real {
+      appearance: none; margin-top: 12px; align-self: flex-start;
+      border: 1px solid rgba(0,212,255,0.55); background: rgba(6,19,38,0.55);
+      color: #fff; font: inherit; font-size: 13px; font-weight: 600;
+      padding: 9px 14px; border-radius: 999px; cursor: pointer;
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    }
+    .ver-real-mini { margin: 2px 0 8px; padding: 6px 12px; font-size: 12px; }
+    .ask p.modelo-ficha { font-size: 12px; font-weight: 400; line-height: 1.45; color: var(--slate); margin: 6px 0 4px; }
+    .ask p.modelo-ficha:empty { display: none; }
+    .galeria-modal { display: none; position: absolute; inset: 0; z-index: 45; background: rgba(4,11,22,0.94); }
+    .galeria-modal.is-open { display: block; }
+    .galeria-dialog { position: absolute; inset: 0; padding: 18px 14px 14px; overflow: auto; }
+    .galeria-dialog .eyebrow { margin: 6px 44px 10px 2px; }
+    .galeria-tabs { display: flex; gap: 6px; margin-bottom: 12px; }
+    .galeria-tabs button {
+      appearance: none; flex: 1; border: 1px solid var(--line); background: transparent; color: var(--slate);
+      font: inherit; font-size: 13px; padding: 8px 6px; border-radius: 10px; cursor: pointer;
+    }
+    .galeria-tabs button[aria-selected="true"] { color: #fff; border-color: var(--cyan); background: rgba(0,212,255,0.12); }
+    .galeria-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .g-item { margin: 0; border-radius: 12px; overflow: hidden; background: #061326; }
+    .g-item video, .g-item img { display: block; width: 100%; aspect-ratio: 9 / 14; object-fit: cover; background: #000; }
+    .g-foto img { aspect-ratio: 4 / 5; }
+    .g-item figcaption { font-size: 11px; color: var(--slate); padding: 6px 8px 8px; }
+    .ficha-cards { display: grid; gap: 8px; }
+    .ficha-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--navy-2); }
+    .ficha-card h3 { font-size: 15px; margin: 0 0 2px; color: #fff; }
+    .ficha-lm { color: var(--cyan); font-size: 13px; font-weight: 600; margin: 0 0 6px; }
+    .ficha-card ul { margin: 0; padding-left: 16px; color: var(--slate); font-size: 12px; line-height: 1.6; }
+    .ficha-nota { font-size: 12px; color: var(--slate); margin: 10px 2px 4px; line-height: 1.5; }
+    .previa-faixa {
+      position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); z-index: 50;
+      background: #ffcc00; color: #1a1400; font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; pointer-events: none; white-space: nowrap;
+    }
+    .previa-aviso {
+      position: absolute; left: 16px; right: 16px; bottom: 40px; z-index: 60;
+      background: #ffcc00; color: #1a1400; font-size: 13px; font-weight: 600; text-align: center;
+      padding: 10px 12px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+
     /* ---- Configurador: cor + contador de LEDs (capítulo 2) ---- */
     .bg-agua { background: radial-gradient(110% 60% at 50% 40%, rgba(16,70,120,0.35) 0%, rgba(4,19,42,0) 70%), url("assets/barcos/agua-noite.webp?v=20261129l") center / cover no-repeat, #04132a; }
     .bg-agua::before {
@@ -591,8 +635,8 @@
 
       <section class="chapter is-on" id="cap1" data-chapter="1">
         <div class="bg">
-          <video class="story-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/cap1-poster.jpg?v=20261129l" aria-hidden="true">
-            <source src="assets/cap1.mp4?v=20261129l" type="video/mp4">
+          <video class="story-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/real/bg-marina.jpg?v=20261201p" aria-hidden="true">
+            <source src="assets/real/bg-marina.mp4?v=20261201p" type="video/mp4">
           </video>
         </div>
         <div class="content">
@@ -600,6 +644,7 @@
             <p class="eyebrow">Iluminação subaquática</p>
             <h1>Mude a dinâmica da sua embarcação ao anoitecer. Transforme seu barco em um aquário natural.</h1>
             <p class="sub">Luz subaquática forte, em bronze naval. Monte a configuração do seu&nbsp;barco em poucos toques.</p>
+            <button type="button" class="ver-real" data-open-galeria="videos">&#9654;&nbsp;Ver barcos com Ultraleds</button>
           </div>
           <div class="ask" id="ask-perfil">
             <p>Qual é o seu perfil?</p>
@@ -622,7 +667,11 @@
       </section>
 
       <section class="chapter" id="cap2" data-chapter="2">
-        <div class="bg bg-agua" aria-hidden="true"></div>
+        <div class="bg bg-agua" aria-hidden="true">
+          <video class="story-bg-video bg-v2" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/real/bg-noturno-v2.jpg?v=20261201p" aria-hidden="true">
+            <source src="assets/real/bg-noturno-v2.mp4?v=20261201p" type="video/mp4">
+          </video>
+        </div>
         <div class="content">
           <div class="copy">
             <p class="eyebrow">Modelo, cor e quantidade</p>
@@ -661,6 +710,8 @@
                 <button class="opt" type="button" data-field="modelo" data-value="UL9000" title="UL9000: Branco Frio, Azul Royal ou Ocean Blue"><span class="opt-label">UL9000</span><span class="modelo-sub">1&nbsp;cor</span></button>
               </div>
             </div>
+            <p class="modelo-ficha" id="modelo-ficha" aria-live="polite"></p>
+            <button type="button" class="ver-real ver-real-mini" data-open-galeria="ficha">Ficha técnica dos 4 modelos</button>
             <div class="ask-cor" id="ask-cor">
               <p>Qual é a cor da luz?</p>
               <div class="opts color-picks">
@@ -746,8 +797,8 @@
 
       <section class="chapter" id="cap4" data-chapter="4">
         <div class="bg">
-          <video class="story-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/cap5-poster.jpg?v=20261129l" aria-hidden="true">
-            <source src="assets/cap5.mp4?v=20261129l" type="video/mp4">
+          <video class="story-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/real/bg-rastro.jpg?v=20261201p" aria-hidden="true">
+            <source src="assets/real/bg-rastro.mp4?v=20261201p" type="video/mp4">
           </video>
         </div>
         <div class="content">
@@ -820,6 +871,56 @@
         </div>
       </section>
 
+
+      <div class="galeria-modal" id="galeria-modal" hidden>
+        <div class="galeria-dialog" role="dialog" aria-modal="true" aria-label="Ultraleds na água">
+          <button type="button" class="privacy-close" data-close-galeria aria-label="Fechar">&times;</button>
+          <p class="eyebrow">Ultraleds na água</p>
+          <div class="galeria-tabs" role="tablist">
+            <button type="button" role="tab" data-tab="videos">Vídeos</button>
+            <button type="button" role="tab" data-tab="fotos">Fotos</button>
+            <button type="button" role="tab" data-tab="ficha">Ficha técnica</button>
+          </div>
+          <div class="galeria-painel" data-painel="videos">
+            <div class="galeria-grade">
+              <figure class="g-item"><video controls muted playsinline preload="none" poster="assets/real/v01.jpg?v=20261201p"><source src="assets/real/v01.mp4?v=20261201p" type="video/mp4"></video><figcaption>Píer à noite, luz azul</figcaption></figure>
+              <figure class="g-item"><video controls muted playsinline preload="none" poster="assets/real/v02.jpg?v=20261201p"><source src="assets/real/v02.mp4?v=20261201p" type="video/mp4"></video><figcaption>Iate com luz azul na água</figcaption></figure>
+              <figure class="g-item"><video controls muted playsinline preload="none" poster="assets/real/v03.jpg?v=20261201p"><source src="assets/real/v03.mp4?v=20261201p" type="video/mp4"></video><figcaption>Ocean Blue em mar aberto</figcaption></figure>
+              <figure class="g-item"><video controls muted playsinline preload="none" poster="assets/real/v04.jpg?v=20261201p"><source src="assets/real/v04.mp4?v=20261201p" type="video/mp4"></video><figcaption>Troca de cor na marina</figcaption></figure>
+              <figure class="g-item"><video controls muted playsinline preload="none" poster="assets/real/v05.jpg?v=20261201p"><source src="assets/real/v05.mp4?v=20261201p" type="video/mp4"></video><figcaption>Branco Frio, facho forte</figcaption></figure>
+              <figure class="g-item"><video controls muted playsinline preload="none" poster="assets/real/v06.jpg?v=20261201p"><source src="assets/real/v06.mp4?v=20261201p" type="video/mp4"></video><figcaption>Proa sobre a água azul</figcaption></figure>
+              <figure class="g-item"><video controls muted playsinline preload="none" poster="assets/real/v07.jpg?v=20261201p"><source src="assets/real/v07.mp4?v=20261201p" type="video/mp4"></video><figcaption>Estaleiro, linha de LEDs azul</figcaption></figure>
+              <figure class="g-item"><video controls muted playsinline preload="none" poster="assets/real/v08.jpg?v=20261201p"><source src="assets/real/v08.mp4?v=20261201p" type="video/mp4"></video><figcaption>Vista aérea, Branco Frio</figcaption></figure>
+              <figure class="g-item"><video controls muted playsinline preload="none" poster="assets/real/v09.jpg?v=20261201p"><source src="assets/real/v09.mp4?v=20261201p" type="video/mp4"></video><figcaption>Instalação concluída</figcaption></figure>
+              <figure class="g-item"><video controls muted playsinline preload="none" poster="assets/real/v10.jpg?v=20261201p"><source src="assets/real/v10.mp4?v=20261201p" type="video/mp4"></video><figcaption>Iate pronto no estaleiro</figcaption></figure>
+            </div>
+          </div>
+          <div class="galeria-painel" data-painel="fotos" hidden>
+            <div class="galeria-grade">
+              <figure class="g-item g-foto"><img loading="lazy" src="assets/real/f01.jpg?v=20261201p" alt="Barco com LEDs Ultraleds acesos à noite"></figure>
+              <figure class="g-item g-foto"><img loading="lazy" src="assets/real/f02.jpg?v=20261201p" alt="Barco com LEDs Ultraleds acesos à noite"></figure>
+              <figure class="g-item g-foto"><img loading="lazy" src="assets/real/f03.jpg?v=20261201p" alt="Barco com LEDs Ultraleds acesos à noite"></figure>
+              <figure class="g-item g-foto"><img loading="lazy" src="assets/real/f04.jpg?v=20261201p" alt="Barco com LEDs Ultraleds acesos à noite"></figure>
+              <figure class="g-item g-foto"><img loading="lazy" src="assets/real/f05.jpg?v=20261201p" alt="Barco com LEDs Ultraleds acesos à noite"></figure>
+              <figure class="g-item g-foto"><img loading="lazy" src="assets/real/f06.jpg?v=20261201p" alt="Barco com LEDs Ultraleds acesos à noite"></figure>
+              <figure class="g-item g-foto"><img loading="lazy" src="assets/real/f07.jpg?v=20261201p" alt="Barco com LEDs Ultraleds acesos à noite"></figure>
+              <figure class="g-item g-foto"><img loading="lazy" src="assets/real/f08.jpg?v=20261201p" alt="Barco com LEDs Ultraleds acesos à noite"></figure>
+            </div>
+          </div>
+          <div class="galeria-painel" data-painel="ficha" hidden>
+            <div class="ficha-cards">
+              <div class="ficha-card"><h3>UL3000</h3><p class="ficha-lm">3.000 lúmens</p><ul><li>Azul Royal, Branco Frio ou Ocean Blue</li><li>12 V (10 a 13,8 Vdc)</li><li>Consumo: 3 A em 12 V</li><li>Ø 8,3 cm</li></ul></div>
+              <div class="ficha-card"><h3>UL5000</h3><p class="ficha-lm">5.000 lúmens</p><ul><li>Azul Royal, Branco Frio ou Ocean Blue</li><li>12 V (10 a 13,8 Vdc)</li><li>Consumo: 5,6 A em 12 V</li><li>Ø 10,6 cm</li></ul></div>
+              <div class="ficha-card"><h3>UL8000 Dual Color</h3><p class="ficha-lm">4.000 + 4.000 lúmens</p><ul><li>Azul Royal e Branco Frio na mesma peça</li><li>12 V ou 24 V (10 a 13,8 ou 22 a 27,8 Vdc)</li><li>Consumo: 7,2 A em 12 V · 3,6 A em 24 V</li><li>Ø 10,6 cm</li></ul></div>
+              <div class="ficha-card"><h3>UL9000</h3><p class="ficha-lm">9.000 lúmens</p><ul><li>Azul Royal, Branco Frio ou Ocean Blue</li><li>24 V (22 a 27,8 Vdc)</li><li>Consumo: 4 A em 24 V</li><li>Ø 10,6 cm</li></ul></div>
+            </div>
+            <p class="ficha-nota">Todos os modelos: carcaça em bronze naval, ângulo de abertura de 120° e 2 anos de garantia. Instalação com profissional capacitado. Os valores saem no orçamento, pelo WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="previa-faixa" id="previa-faixa" hidden>Prévia para aprovação · nada é enviado</div>
+
       <div class="privacy-modal" id="privacy-modal" hidden>
         <div class="privacy-backdrop" data-close-privacy></div>
         <div class="privacy-dialog" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
@@ -846,6 +947,8 @@
     // Linha de atendimento (decisão do Januario em 28/11/2026: usar a linha final 7319, compartilhada).
     // Vazio = os botões de WhatsApp somem e o formulário vira o único caminho (vai ao Worker e ao CRM).
     const WHATSAPP_NUMBER = "5511914637319";
+    // Prévia (01/12/2026): fora do endereço oficial da LP, nada sai. Sem lead no Worker e sem abrir o WhatsApp.
+    var IS_PREVIA = location.hostname !== "janugagliardi.github.io";
     // Código de origem da Ultraleds na linha compartilhada. Vai no fim da mensagem pré-preenchida
     // e na nota do card. A equipe e o Data Crazy usam o código para separar o lead da Ultraleds.
     const ORIGEM_CODIGO = "ULD-LP";
@@ -1048,6 +1151,7 @@
     }
 
     function waHref(includeContact) {
+      if (IS_PREVIA) return "#previa-sem-envio";
       if (!waEnabled()) return "#form-retorno";
       return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(waMessage(includeContact));
     }
@@ -1895,7 +1999,7 @@
 
     // Só para testar localmente: em file:// ou localhost o formulário NÃO envia lead de verdade.
     // Em qualquer outro endereço (preview publicado) o comportamento é o mesmo de antes.
-    var IS_LOCAL = location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    var IS_LOCAL = IS_PREVIA || location.protocol === "file:" || location.hostname === "localhost" || location.hostname === "127.0.0.1";
 
     function sendLeadToCrm(payload) {
       return new Promise(function (resolve) {
@@ -2032,6 +2136,68 @@
         btnWaFallback.focus();
       });
     });
+
+    (function setupPreviaMaterialReal() {
+      var FICHA = {
+        UL3000: "3.000 lúmens · 12 V · Ø 8,3 cm · bronze naval · 120° · 2 anos de garantia",
+        UL5000: "5.000 lúmens · 12 V · Ø 10,6 cm · bronze naval · 120° · 2 anos de garantia",
+        UL8000: "4.000 + 4.000 lúmens · 12 V ou 24 V · Ø 10,6 cm · bronze naval · 120° · 2 anos de garantia",
+        UL9000: "9.000 lúmens · 24 V · Ø 10,6 cm · bronze naval · 120° · 2 anos de garantia"
+      };
+      var ficha = document.getElementById("modelo-ficha");
+      document.querySelectorAll('#ask-modelo .opt[data-field="modelo"]').forEach(function (el) {
+        el.addEventListener("click", function () {
+          if (ficha) ficha.textContent = FICHA[el.getAttribute("data-value")] || "";
+        });
+      });
+      var modal = document.getElementById("galeria-modal");
+      if (!modal) return;
+      function mostra(tab) {
+        modal.querySelectorAll(".galeria-tabs button").forEach(function (b) {
+          b.setAttribute("aria-selected", b.getAttribute("data-tab") === tab ? "true" : "false");
+        });
+        modal.querySelectorAll(".galeria-painel").forEach(function (p) {
+          p.hidden = p.getAttribute("data-painel") !== tab;
+        });
+        modal.querySelectorAll(".galeria-painel[hidden] video").forEach(function (v) { v.pause(); });
+      }
+      function abre(e) {
+        e.preventDefault(); e.stopPropagation();
+        var aba = e.currentTarget.getAttribute("data-open-galeria") || "videos";
+        mostra(aba);
+        modal.hidden = false; modal.classList.add("is-open");
+        try { pushEvent("stories_galeria_aberta", { aba: aba }); } catch (err) {}
+      }
+      function fecha(e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
+        modal.querySelectorAll("video").forEach(function (v) { v.pause(); });
+        modal.classList.remove("is-open"); modal.hidden = true;
+      }
+      document.querySelectorAll("[data-open-galeria]").forEach(function (el) { el.addEventListener("click", abre); });
+      modal.querySelectorAll("[data-close-galeria]").forEach(function (el) { el.addEventListener("click", fecha); });
+      modal.querySelectorAll(".galeria-tabs button").forEach(function (b) {
+        b.addEventListener("click", function () { mostra(b.getAttribute("data-tab")); });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) fecha(e);
+      });
+      if (IS_PREVIA) {
+        var faixa = document.getElementById("previa-faixa");
+        if (faixa) faixa.hidden = false;
+        ["btn-wa", "btn-wa-ok", "btn-wa-fallback"].forEach(function (id) {
+          var b = document.getElementById(id);
+          if (!b) return;
+          b.addEventListener("click", function (ev) {
+            ev.preventDefault();
+            var a = document.createElement("div");
+            a.className = "previa-aviso";
+            a.textContent = "Prévia: aqui o cliente iria para o WhatsApp da Ultraleds. Nada foi enviado.";
+            (document.getElementById("device") || document.body).appendChild(a);
+            window.setTimeout(function () { a.remove(); }, 3500);
+          }, true);
+        });
+      }
+    })();
 
     (function setupPrivacyModal() {
       var modal = document.getElementById("privacy-modal");
