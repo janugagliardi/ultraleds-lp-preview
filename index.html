@@ -9,7 +9,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <script>
-    window.LP_V = "20261202c";
+    window.LP_V = "20261202d";
     (function () {
       try {
         var u = new URL(window.location.href);
@@ -622,6 +622,17 @@
 
     /* Prévia 02/12: quantidade de LEDs logo abaixo do barco, compacta, para ver o barco mudar a cada toque */
     .led-rapido { flex: 0 0 auto; margin: 2px 0 4px; }
+    /* Prévia 02/12 (2): modelo, quantidade e cor na mesma tela do barco; voltagem e ficha descem */
+    #ask-cor .opts.color-picks { grid-template-columns: repeat(4, 1fr); }
+    #ask-cor .opts.color-picks.is-dual-only { grid-template-columns: 1fr; }
+    #ask-cor .color-picks .opt {
+      flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; gap: 3px; padding: 6px 2px; font-size: 11px;
+    }
+    #ask-cor .opts.is-dual-only .opt { flex-direction: row; gap: 8px; }
+    #cap2 .config-extra { margin-top: 4px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.08); }
+    #cap2 .config-extra .volt-opt { margin: 8px 0 10px; }
+    #cap2 .boat-caption { margin-bottom: 4px; }
     .led-rapido-q { font-size: 12px; font-weight: 500; text-align: center; margin: 0 0 4px; color: var(--slate); }
     .led-rapido .led-counters { gap: 8px; margin: 0; }
     .led-rapido .led-group { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 5px 8px; border-radius: 12px; }
@@ -863,17 +874,6 @@
                 <button class="opt" type="button" data-field="modelo" data-value="UL9000" title="UL9000: Branco Frio, Azul Royal ou Ocean Blue"><span class="opt-label">UL9000</span><span class="modelo-sub">1&nbsp;cor</span></button>
               </div>
             </div>
-            <p class="modelo-ficha" id="modelo-ficha" aria-live="polite"></p>
-            <button type="button" class="ver-real ver-real-mini" data-open-galeria="ficha">Ficha técnica dos 4 modelos</button>
-            <div class="volt-opt" id="volt-opt">
-              <p class="mini">Já sabe a voltagem do&nbsp;barco? (opcional)</p>
-              <p class="sub2">A linha Ultraleds atende 12 V e 24 V. Se você não souber, a equipe confere com você no atendimento.</p>
-              <div class="volt-pills" role="group" aria-label="Voltagem do barco (opcional)">
-                <button class="volt-pill" type="button" data-volt="12 V">12&nbsp;V</button>
-                <button class="volt-pill" type="button" data-volt="24 V">24&nbsp;V</button>
-                <button class="volt-pill" type="button" data-volt="">Não sei</button>
-              </div>
-            </div>
             <div class="ask-cor" id="ask-cor">
               <p>Qual é a cor da luz?</p>
               <div class="opts color-picks">
@@ -895,6 +895,19 @@
             <p class="led-total" id="led-total" aria-live="polite"></p>
             <p class="led-ref" id="led-ref" aria-live="polite"></p>
             <p class="led-hint" id="led-hint"></p>
+            <div class="config-extra">
+            <p class="modelo-ficha" id="modelo-ficha" aria-live="polite"></p>
+            <button type="button" class="ver-real ver-real-mini" data-open-galeria="ficha">Ficha técnica dos 4 modelos</button>
+            <div class="volt-opt" id="volt-opt">
+              <p class="mini">Já sabe a voltagem do&nbsp;barco? (opcional)</p>
+              <p class="sub2">A linha Ultraleds atende 12 V e 24 V. Se você não souber, a equipe confere com você no atendimento.</p>
+              <div class="volt-pills" role="group" aria-label="Voltagem do barco (opcional)">
+                <button class="volt-pill" type="button" data-volt="12 V">12&nbsp;V</button>
+                <button class="volt-pill" type="button" data-volt="24 V">24&nbsp;V</button>
+                <button class="volt-pill" type="button" data-volt="">Não sei</button>
+              </div>
+            </div>
+            </div>
             <p class="price-estimate" id="price-estimate" hidden>
               <!-- Slot futuro para estimativa "a partir de R$". Não exibir preço até o Januario definir. -->
             </p>
