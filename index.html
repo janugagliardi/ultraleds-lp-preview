@@ -393,7 +393,22 @@
     }
 
     /* ---- Prévia 01/12/2026: material real do grupo GROK + CLAUDE ---- */
-    #cap2 .bg-v2 { opacity: 0.8; }
+    /* Prévia 02/12: capa com drone que troca para o vídeo do filmmaker; cap. 2 estático */
+    #cap1 .bg-filme { opacity: 0; transition: opacity 0.6s ease; }
+    #cap1.is-filme .bg-filme { opacity: 1; }
+    #cap1 .bg-drone { transition: opacity 0.6s ease; }
+    #cap1.is-filme .bg-drone { opacity: 0; }
+    .bg-estatico::before { animation: none !important; }
+    #cap2 .volt-opt { margin: 4px 0 8px; }
+    #cap2 .volt-opt .mini { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+    #cap2 .volt-opt .sub2 { font-size: 11px; font-weight: 400; margin-bottom: 6px; }
+    .selos-bronze { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 6px; padding: 0; }
+    .selos-bronze li {
+      border: 1px solid rgba(205,152,90,0.55); background: rgba(20,12,4,0.55); border-radius: 12px;
+      padding: 8px 6px; text-align: center; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+    }
+    .selos-bronze strong { display: block; color: #E8B878; font-size: 13px; }
+    .selos-bronze span { display: block; color: #fff; font-size: 11px; line-height: 1.3; margin-top: 2px; }
     .ver-real {
       appearance: none; margin-top: 12px; align-self: flex-start;
       border: 1px solid rgba(0,212,255,0.55); background: rgba(6,19,38,0.55);
@@ -635,8 +650,11 @@
 
       <section class="chapter is-on" id="cap1" data-chapter="1">
         <div class="bg">
-          <video class="story-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/real/bg-marina.jpg?v=20261201p" aria-hidden="true">
-            <source src="assets/real/bg-marina.mp4?v=20261201p" type="video/mp4">
+          <video class="story-bg-video bg-drone" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/cap2-poster.jpg?v=20261202a" aria-hidden="true">
+            <source src="assets/cap2.mp4?v=20261202a" type="video/mp4">
+          </video>
+          <video class="story-bg-video bg-filme" muted loop playsinline webkit-playsinline preload="metadata" poster="assets/real/bg-noturno-v2.jpg?v=20261202a" aria-hidden="true">
+            <source src="assets/real/bg-noturno-v2.mp4?v=20261202a" type="video/mp4">
           </video>
         </div>
         <div class="content">
@@ -667,11 +685,7 @@
       </section>
 
       <section class="chapter" id="cap2" data-chapter="2">
-        <div class="bg bg-agua" aria-hidden="true">
-          <video class="story-bg-video bg-v2" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/real/bg-noturno-v2.jpg?v=20261201p" aria-hidden="true">
-            <source src="assets/real/bg-noturno-v2.mp4?v=20261201p" type="video/mp4">
-          </video>
-        </div>
+        <div class="bg bg-agua bg-estatico" aria-hidden="true"></div>
         <div class="content">
           <div class="copy">
             <p class="eyebrow">Modelo, cor e quantidade</p>
@@ -712,6 +726,15 @@
             </div>
             <p class="modelo-ficha" id="modelo-ficha" aria-live="polite"></p>
             <button type="button" class="ver-real ver-real-mini" data-open-galeria="ficha">Ficha técnica dos 4 modelos</button>
+            <div class="volt-opt" id="volt-opt">
+              <p class="mini">Já sabe a voltagem do&nbsp;barco? (opcional)</p>
+              <p class="sub2">A linha Ultraleds atende 12 V e 24 V. Se você não souber, a equipe confere com você no atendimento.</p>
+              <div class="volt-pills" role="group" aria-label="Voltagem do barco (opcional)">
+                <button class="volt-pill" type="button" data-volt="12 V">12&nbsp;V</button>
+                <button class="volt-pill" type="button" data-volt="24 V">24&nbsp;V</button>
+                <button class="volt-pill" type="button" data-volt="">Não sei</button>
+              </div>
+            </div>
             <div class="ask-cor" id="ask-cor">
               <p>Qual é a cor da luz?</p>
               <div class="opts color-picks">
@@ -764,27 +787,23 @@
 
       <section class="chapter" id="cap3" data-chapter="3">
         <div class="bg">
-          <video class="story-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/cap-bronze-martelo-poster.jpg?v=20261129l" aria-hidden="true">
-            <source src="assets/cap-bronze-martelo.mp4?v=20261129l" type="video/mp4">
+          <video class="story-bg-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="assets/cap-bronze-martelo-poster.jpg?v=20261202a" aria-hidden="true">
+            <source src="assets/cap-bronze-martelo.mp4?v=20261202a" type="video/mp4">
           </video>
         </div>
         <div class="content">
           <div class="copy">
             <p class="eyebrow">Bronze naval</p>
             <h2>Bronze naval, feito para o mar.</h2>
-            <p class="sub">Perfil ultra compacto, com a melhor hidrodinâmica do mercado, e 2 anos de garantia em toda a linha.</p>
+            <p class="sub">Carcaça de bronze naval, que aguenta o tranco e a água salgada. Perfil ultra compacto, com a melhor hidrodinâmica do mercado.</p>
+            <ul class="selos-bronze">
+              <li><strong>Solidez</strong><span>carcaça em bronze naval</span></li>
+              <li><strong>Segurança</strong><span>aguenta o tranco no mar</span></li>
+              <li><strong>Qualidade</strong><span>2 anos de garantia</span></li>
+            </ul>
             <p class="note">Instalação com profissional capacitado.</p>
           </div>
           <div class="ask">
-            <div class="volt-opt" id="volt-opt">
-              <p class="mini">Já sabe a voltagem do&nbsp;barco? (opcional)</p>
-              <p class="sub2">A linha Ultraleds atende 12 V e 24 V. Se você não souber, a equipe confere com você no atendimento.</p>
-              <div class="volt-pills" role="group" aria-label="Voltagem do barco (opcional)">
-                <button class="volt-pill" type="button" data-volt="12 V">12&nbsp;V</button>
-                <button class="volt-pill" type="button" data-volt="24 V">24&nbsp;V</button>
-                <button class="volt-pill" type="button" data-volt="">Não sei</button>
-              </div>
-            </div>
             <p>Quando você pretende instalar?</p>
             <div class="opts">
               <button class="opt" type="button" data-field="janela" data-value="Já fora da água / este mês">Já fora da água / este&nbsp;mês</button>
@@ -1209,6 +1228,8 @@
       chapterVideos().forEach(function (vid) {
         var section = vid.closest(".chapter");
         var on = section && Number(section.getAttribute("data-chapter")) === chapter;
+        if (on && vid.classList.contains("bg-filme")) on = section.classList.contains("is-filme");
+        if (on && vid.classList.contains("bg-drone")) on = !section.classList.contains("is-filme");
         if (on) {
           vid.muted = true;
           vid.play().catch(function () {});
@@ -1774,6 +1795,7 @@
       });
       setBars();
       document.getElementById("btn-back").hidden = (chapter === 1 && cap1Step === "perfil");
+      document.getElementById("cap1").classList.toggle("is-filme", cap1Step === "porte");
       if (chapter === 1) {
         document.getElementById("ask-perfil").classList.toggle("hidden", cap1Step !== "perfil");
         document.getElementById("ask-porte").classList.toggle("hidden", cap1Step !== "porte");
